@@ -2,9 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { makeSiblingsInert, trapTab } from "../lib/dom";
 import { useOrder } from "../lib/order";
-import { CloseIcon, Wordmark } from "./Icons";
+import { CloseIcon, TrademarkMark, Wordmark } from "./Icons";
 
-/** Shared navigation (nav.js): PRODUCTS / FIND US anchors keep the one-page model. */
+/** Shared navigation (nav.js): PRODUCTS / ADD TO CART links. */
 export default function SiteNav() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
@@ -82,6 +82,7 @@ export default function SiteNav() {
         </button>
         <Link to="/" className="op-nav__logo" aria-label="Gimme-Mwah home">
           <Wordmark className="op-nav__wordmark-svg" />
+          <TrademarkMark className="op-nav__tm-svg" />
         </Link>
         <div className="op-nav__center">{links}</div>
         <div className="op-nav__social">{cart}</div>

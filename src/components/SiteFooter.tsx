@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { WHATSAPP_DISPLAY, whatsappLink } from "../config";
-import { Wordmark } from "./Icons";
+import { TrademarkMark, Wordmark } from "./Icons";
 
 /** Required cannabis advertising warning (WAC 314-55-155): must stay verbatim. */
 export const LCB_WARNING =
@@ -21,6 +21,7 @@ export default function SiteFooter({ signup }: { signup?: ReactNode }) {
               <>
                 <div className="op-footer__wordmark" aria-label="Gimme-Mwah">
                   <Wordmark className="op-footer__wordmark-svg" />
+                  <TrademarkMark className="op-footer__tm-svg" />
                 </div>
                 <p className="op-footer__tagline">
                   Cannabis designed for her.
@@ -33,7 +34,6 @@ export default function SiteFooter({ signup }: { signup?: ReactNode }) {
           <div className="op-footer__col">
             <p className="op-footer__col-title">SITE</p>
             <Link to="/products/" className="op-footer__link">PRODUCTS</Link>
-            <Link to="/#find-us" className="op-footer__link">FIND US</Link>
             <Link to="/about" className="op-footer__link">ABOUT</Link>
             <Link to="/kiss-labs/" className="op-footer__link">KISS LABS</Link>
           </div>

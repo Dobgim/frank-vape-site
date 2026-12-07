@@ -11,7 +11,7 @@ export default function WashingtonPage() {
         <div className="market-hero__copy">
           <p className="caption">WASHINGTON · 21+</p>
           <h1 id="marketTitle">Gimme-Mwah cannabis vape pens in Washington</h1>
-          <p className="market-hero__answer">Gimme-Mwah 1g all-in-one cannabis vape pens are available through licensed Washington cannabis retailers. Use the live locator to check published availability across Washington before you go.</p>
+          <p className="market-hero__answer">Gimme-Mwah 1g all-in-one cannabis vape pens are available through licensed Washington cannabis retailers. Call the retailer before you go to confirm availability.</p>
           <div className="market-hero__actions">
             <Link className="op-btn op-btn--primary" to="/wholesale">ADD TO CART</Link>
             <Link className="op-btn op-btn--secondary" to="/products/" data-analytics-action="view_products" data-analytics-location="washington_hub">COMPARE FLAVORS</Link>
@@ -19,23 +19,10 @@ export default function WashingtonPage() {
         </div>
         <aside className="market-hero__card" aria-label="Washington availability note">
           <p className="market-hero__card-label">BEFORE YOU GO</p>
-          <p>Availability can change between published feed updates. Check the locator for the latest listing and call the licensed retailer to confirm the flavor you want.</p>
+          <p>Availability can change quickly. Call the licensed retailer to confirm the flavor you want before visiting.</p>
         </aside>
       </section>
       <div className="market-content">
-        <section className="market-section" aria-labelledby="whereTitle">
-          <p className="caption">WHERE TO BUY GIMME-MWAH</p>
-          <h2 id="whereTitle">Find a licensed Washington retailer.</h2>
-          <p>The Gimme-Mwah locator brings together current published retailer listings across Washington. Search Seattle or Tacoma for Puget Sound, Spokane for eastern Washington, Bellingham for the northwest, and Vancouver for southwest Washington. Everett and more communities appear in the full map and store list.</p>
-          <ul className="market-metros" aria-label="Popular Washington retailer searches">
-            <li><Link to="/?q=Seattle%20WA&state=WA&status=stocked#find-us">Seattle</Link></li>
-            <li><Link to="/?q=Tacoma%20WA&state=WA&status=stocked#find-us">Tacoma</Link></li>
-            <li><Link to="/?q=Spokane%20WA&state=WA&status=stocked#find-us">Spokane</Link></li>
-            <li><Link to="/?q=Bellingham%20WA&state=WA&status=stocked#find-us">Bellingham</Link></li>
-            <li><Link to="/?q=Vancouver%20WA&state=WA&status=stocked#find-us">Vancouver</Link></li>
-            <li><Link to="/?q=Everett%20WA&state=WA&status=stocked#find-us">Everett</Link></li>
-          </ul>
-        </section>
         <section className="market-section" aria-labelledby="guidesTitle">
           <p className="caption">KNOW THE PEN</p>
           <h2 id="guidesTitle">Get to know Gimme-Mwah.</h2>
@@ -51,7 +38,7 @@ export default function WashingtonPage() {
           <dl className="market-faq">
             <div className="market-faq__item">
               <dt>Where can I buy Gimme-Mwah vape pens in Washington?</dt>
-              <dd>Gimme-Mwah vape pens are available through licensed Washington cannabis retailers. Use the{" "}<Link to="/?state=WA&status=stocked#find-us">Gimme-Mwah store locator</Link>{" "}to check published availability, then call the retailer before visiting.</dd>
+              <dd>Gimme-Mwah vape pens are available through licensed Washington cannabis retailers. Call your local retailer before visiting to confirm availability.</dd>
             </div>
             <div className="market-faq__item">
               <dt>Can I buy Gimme-Mwah online in Washington?</dt>
@@ -59,15 +46,15 @@ export default function WashingtonPage() {
             </div>
             <div className="market-faq__item">
               <dt>Are all nine Gimme-Mwah flavors available at every Washington retailer?</dt>
-              <dd>Not necessarily. Retail inventory varies by location and can change between published feed updates. Use the{" "}<Link to="/?state=WA&status=stocked#find-us">Gimme-Mwah store locator</Link>{" "}to check current published availability, then call the licensed retailer to confirm the flavor you want.</dd>
+              <dd>Not necessarily. Retail inventory varies by location and changes often. Call the licensed retailer to confirm the flavor you want.</dd>
             </div>
             <div className="market-faq__item">
               <dt>Is Gimme-Mwah available outside Seattle?</dt>
-              <dd>Yes. Published listings extend beyond Seattle to Tacoma, Spokane, Bellingham, Vancouver, Everett, and other Washington communities. Use the{" "}<Link to="/?state=WA&status=stocked#find-us">Gimme-Mwah store locator</Link>{" "}to check current published availability near you.</dd>
+              <dd>Yes. Published listings extend beyond Seattle to Tacoma, Spokane, Bellingham, Vancouver, Everett, and other Washington communities. Call a retailer near you to confirm availability.</dd>
             </div>
           </dl>
         </section>
-        <p className="market-reviewed"><time dateTime="2026-08-27">Last reviewed August 27, 2026</time>. Retailer availability is updated from published store data and can change.</p>
+        <p className="market-reviewed"><time dateTime="2026-08-27">Last reviewed August 27, 2026</time>. Retailer availability can change.</p>
       </div>
     </main>
   );

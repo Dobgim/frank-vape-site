@@ -91,7 +91,7 @@ export const PRODUCTS: Product[] = [
     "faq": [
       {
         "q": "Where can I buy Latte Lover?",
-        "a": "Latte Lover is sold at licensed cannabis retailers. Use the <a href=\"/?flavor=latte-lover#find-us\" data-product-find-store=\"latte-lover\" data-product-find-store-location=\"product_faq\">store locator</a> to find a store near you. Availability changes quickly, so call the store to confirm."
+        "a": "Latte Lover is sold at licensed cannabis retailers. Availability changes quickly, so call the store to confirm."
       },
       {
         "q": "Is Latte Lover a sativa?",
@@ -181,7 +181,7 @@ export const PRODUCTS: Product[] = [
     "faq": [
       {
         "q": "Where can I buy Strawberry Matcha?",
-        "a": "Strawberry Matcha is sold at licensed cannabis retailers. Use the <a href=\"/#find-us\" data-product-find-store=\"strawberry-matcha\" data-product-find-store-location=\"product_faq\">store locator</a> to find a store near you. Availability changes quickly, so call the store to confirm."
+        "a": "Strawberry Matcha is sold at licensed cannabis retailers. Availability changes quickly, so call the store to confirm."
       },
       {
         "q": "Is Strawberry Matcha a hybrid?",
@@ -271,7 +271,7 @@ export const PRODUCTS: Product[] = [
     "faq": [
       {
         "q": "Where can I buy Watermelon Wifey?",
-        "a": "Watermelon Wifey is sold at licensed cannabis retailers. Use the <a href=\"/#find-us\" data-product-find-store=\"watermelon-wifey\" data-product-find-store-location=\"product_faq\">store locator</a> to find a store near you. Availability changes quickly, so call the store to confirm."
+        "a": "Watermelon Wifey is sold at licensed cannabis retailers. Availability changes quickly, so call the store to confirm."
       },
       {
         "q": "Is Watermelon Wifey an indica?",
@@ -361,7 +361,7 @@ export const PRODUCTS: Product[] = [
     "faq": [
       {
         "q": "Where can I buy It’s Giving Guava?",
-        "a": "It&rsquo;s Giving Guava is sold at licensed cannabis retailers. Use the <a href=\"/#find-us\" data-product-find-store=\"its-giving-guava\" data-product-find-store-location=\"product_faq\">store locator</a> to find a store near you — availability changes quickly, so call the store to confirm."
+        "a": "It&rsquo;s Giving Guava is sold at licensed cannabis retailers. Availability changes quickly, so call the store to confirm."
       },
       {
         "q": "Is It’s Giving Guava a sativa or an indica?",
@@ -451,7 +451,7 @@ export const PRODUCTS: Product[] = [
     "faq": [
       {
         "q": "Where can I buy Berry Baddie?",
-        "a": "Berry Baddie is sold at licensed cannabis retailers. Use the <a href=\"/#find-us\" data-product-find-store=\"berry-baddie\" data-product-find-store-location=\"product_faq\">store locator</a> to find a store near you — availability changes quickly, so call the store to confirm."
+        "a": "Berry Baddie is sold at licensed cannabis retailers. Availability changes quickly, so call the store to confirm."
       },
       {
         "q": "Is Berry Baddie a sativa or an indica?",
@@ -541,7 +541,7 @@ export const PRODUCTS: Product[] = [
     "faq": [
       {
         "q": "Where can I buy Mango Mamacita?",
-        "a": "Mango Mamacita is sold at licensed cannabis retailers. Use the <a href=\"/#find-us\" data-product-find-store=\"mango-mamacita\" data-product-find-store-location=\"product_faq\">store locator</a> to find a store near you — availability changes quickly, so call the store to confirm."
+        "a": "Mango Mamacita is sold at licensed cannabis retailers. Availability changes quickly, so call the store to confirm."
       },
       {
         "q": "Is Mango Mamacita a sativa or an indica?",
@@ -631,7 +631,7 @@ export const PRODUCTS: Product[] = [
     "faq": [
       {
         "q": "Where can I buy Peach Perfection?",
-        "a": "Peach Perfection is sold at licensed cannabis retailers. Use the <a href=\"/#find-us\" data-product-find-store=\"peach-perfection\" data-product-find-store-location=\"product_faq\">store locator</a> to find a store near you — availability changes quickly, so call the store to confirm."
+        "a": "Peach Perfection is sold at licensed cannabis retailers. Availability changes quickly, so call the store to confirm."
       },
       {
         "q": "Is Peach Perfection a sativa or an indica?",
@@ -721,7 +721,7 @@ export const PRODUCTS: Product[] = [
     "faq": [
       {
         "q": "Where can I buy She Ate Strawberry?",
-        "a": "She Ate Strawberry is sold at licensed cannabis retailers. Use the <a href=\"/#find-us\" data-product-find-store=\"she-ate-strawberry\" data-product-find-store-location=\"product_faq\">store locator</a> to find a store near you — availability changes quickly, so call the store to confirm."
+        "a": "She Ate Strawberry is sold at licensed cannabis retailers. Availability changes quickly, so call the store to confirm."
       },
       {
         "q": "Is She Ate Strawberry a sativa or an indica?",
@@ -811,7 +811,7 @@ export const PRODUCTS: Product[] = [
     "faq": [
       {
         "q": "Where can I buy Glow Up Grape?",
-        "a": "Glow Up Grape is sold at licensed cannabis retailers. Use the <a href=\"/#find-us\" data-product-find-store=\"glow-up-grape\" data-product-find-store-location=\"product_faq\">store locator</a> to find a store near you — availability changes quickly, so call the store to confirm."
+        "a": "Glow Up Grape is sold at licensed cannabis retailers. Availability changes quickly, so call the store to confirm."
       },
       {
         "q": "Is Glow Up Grape a sativa or an indica?",

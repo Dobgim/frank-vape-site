@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import FindUs from "../components/FindUs";
 import HeroRotator from "../components/HeroRotator";
 import ProductCoverflow from "../components/ProductCoverflow";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -8,7 +7,7 @@ import { countWord, useProducts } from "../lib/products";
 
 const pad2 = (n: number) => (n < 10 ? "0" : "") + n;
 
-/** One-page homepage (Figma 251:7): hero, product coverflow, Find Us locator. */
+/** One-page homepage (Figma 251:7): hero and product coverflow. */
 export default function HomePage() {
   const { products } = useProducts();
   usePageMeta(
@@ -53,7 +52,6 @@ export default function HomePage() {
       </section>
 
       {products.length > 0 && <ProductCoverflow key={products.map((p) => p.slug).join(",")} progressFillRef={fillRef} progressCountRef={countRef} />}
-      <FindUs />
     </main>
   );
 }

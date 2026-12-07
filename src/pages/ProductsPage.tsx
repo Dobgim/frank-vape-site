@@ -18,7 +18,7 @@ const faqFor = (products: Product[]): { q: string; a: React.ReactNode; open?: bo
   {
     q: "Where can I buy Gimme-Mwah vape pens?",
     open: true,
-    a: <>Gimme-Mwah vape pens are sold at licensed cannabis retailers. Use the <Link to="/#find-us">store locator</Link> to find a nearby retailer, or view the <Link to="/washington/">Washington availability guide</Link>. Call ahead to confirm current availability.</>,
+    a: <>Gimme-Mwah vape pens are sold at licensed cannabis retailers. See the <Link to="/washington/">Washington availability guide</Link>, and call ahead to confirm current availability.</>,
   },
   { q: "Are Gimme-Mwah products sold online?", a: "No. Gimme-Mwah does not sell or ship cannabis products online. Products are available only through licensed cannabis retailers for adults 21 and older." },
   { q: "What is a Gimme-Mwah vape pen?", a: "A Gimme-Mwah vape pen is a 1g all-in-one cannabis vape device with ceramic heating, auto-draw activation, USB-C charging, and a lip-gloss-inspired shape." },

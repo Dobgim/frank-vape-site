@@ -21,8 +21,6 @@ export const SUPABASE_KEY = "sb_publishable_ZfKxvhWFsBhGo_Kp1l5fUg_mDkCbNR3";
 /** After an order is saved, it is also POSTed here to be emailed (inbox set by the ORDER_EMAIL env var on Vercel; optional). */
 export const ORDER_ENDPOINT = "/api/order";
 
-/** Local snapshot of the public retailer feed (public/data/stores.json). */
-export const STORE_FEED_URL = "/data/stores.json";
 
 /** WhatsApp contact (international format, digits only). Shown as a chat button and in the footer. */
 export const WHATSAPP_NUMBER = "19514908920";

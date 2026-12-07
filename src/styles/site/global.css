@@ -268,7 +268,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
    viewBoxes are 467×94 and 40×19; sized via height to match the 22px
    nav row from Figma. */
 .op-nav__wordmark-svg {
-  height: 28px;
+  height: 22px;
   width: auto;
   display: block;
 }
@@ -532,7 +532,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   margin: 0 0 12px;
 }
 .op-footer__wordmark-svg {
-  height: 28px;
+  height: 22px;
   width: auto;
   display: block;
 }

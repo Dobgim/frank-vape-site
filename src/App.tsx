@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Outlet, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import AgeGate from "./components/AgeGate";
-import RequestModal from "./components/RequestModal";
 import { FooterSignup } from "./components/Signup";
 import SignupPopup from "./components/SignupPopup";
 import SiteFooter from "./components/SiteFooter";
@@ -25,7 +24,7 @@ import WashingtonPage from "./pages/content/WashingtonPage";
 const AdminApp = lazy(() => import("./admin/AdminApp"));
 
 /**
- * Hash targets (#products, #find-us) land after the page renders, and again
+ * Hash targets (#products) land after the page renders, and again
  * once the age gate is accepted, because the gate locks scrolling. Plain
  * navigations start at the top, like the original's scrollRestoration=manual.
  */
@@ -90,7 +89,6 @@ function Layout() {
       <Outlet />
       <SiteFooter signup={isHome ? <FooterSignup /> : undefined} />
       {isHome && <SignupPopup />}
-      {isHome && <RequestModal />}
       <WhatsAppButton />
       <AgeGate />
       <ScrollManager />

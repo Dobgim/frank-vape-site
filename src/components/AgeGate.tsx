@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { UNDER_21_REDIRECT } from "../config";
 import { useAgeGate } from "../lib/ageGate";
 import { makeSiblingsInert } from "../lib/dom";
-import { Wordmark } from "./Icons";
+import { TrademarkMark, Wordmark } from "./Icons";
 
 /** 21+ overlay (age-gate.js). No Escape, no backdrop dismiss: a choice is required. */
 export default function AgeGate() {
@@ -52,6 +52,7 @@ export default function AgeGate() {
       <div className="flex w-full max-w-[480px] flex-col gap-6 bg-white px-8 py-10 text-center">
         <span role="img" aria-label="Gimme-Mwah" className="mx-auto flex items-center text-ink">
           <Wordmark className="block h-7 w-auto" />
+          <TrademarkMark className="ml-[3px] mt-px block h-[7.6px] w-auto self-start" />
         </span>
         <h1 id="age-gate-title" className="m-0 text-[36px] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink">
           Are you 21 or older?
