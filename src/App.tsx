@@ -6,6 +6,7 @@ import { FooterSignup } from "./components/Signup";
 import SignupPopup from "./components/SignupPopup";
 import SiteFooter from "./components/SiteFooter";
 import SiteNav from "./components/SiteNav";
+import WhatsAppButton from "./components/WhatsAppButton";
 import { AgeGateProvider } from "./lib/ageGate";
 import { OrderProvider } from "./lib/order";
 import { ProductsProvider } from "./lib/products";
@@ -90,6 +91,7 @@ function Layout() {
       <SiteFooter signup={isHome ? <FooterSignup /> : undefined} />
       {isHome && <SignupPopup />}
       {isHome && <RequestModal />}
+      <WhatsAppButton />
       <AgeGate />
       <ScrollManager />
       <InternalLinks />

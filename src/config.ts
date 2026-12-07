@@ -24,4 +24,10 @@ export const ORDER_ENDPOINT = "/api/order";
 /** Local snapshot of the public retailer feed (public/data/stores.json). */
 export const STORE_FEED_URL = "/data/stores.json";
 
+/** WhatsApp contact (international format, digits only). Shown as a chat button and in the footer. */
+export const WHATSAPP_NUMBER = "19514908920";
+export const WHATSAPP_DISPLAY = "+1 (951) 490-8920";
+export const whatsappLink = (text = "Hi Gimme-Mwah! I have a question.") =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+
 export const UNDER_21_REDIRECT = "https://www.samhsa.gov/";

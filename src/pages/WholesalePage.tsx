@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { ORDER_ENDPOINT } from "../config";
+import { ORDER_ENDPOINT, WHATSAPP_DISPLAY, whatsappLink } from "../config";
 import { type Product } from "../data/products";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { MAX_UNITS_PER_LINE, useOrder } from "../lib/order";
@@ -222,6 +222,9 @@ export default function WholesalePage() {
             </button>
             <p className="m-0 text-center text-[12px] text-text-soft">
               No payment is taken online. Our team confirms pricing and delivery by email. See our <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy Policy</Link>.
+            </p>
+            <p className="m-0 text-center text-[13px] text-text-mid">
+              Questions? <a href={whatsappLink("Hi Gimme-Mwah! I have a question about a wholesale order.")} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink">Chat with us on WhatsApp</a> ({WHATSAPP_DISPLAY})
             </p>
           </form>
         </aside>

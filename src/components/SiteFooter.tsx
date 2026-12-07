@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { WHATSAPP_DISPLAY, whatsappLink } from "../config";
 import { Wordmark } from "./Icons";
 
 /** Required cannabis advertising warning (WAC 314-55-155): must stay verbatim. */
@@ -40,6 +41,11 @@ export default function SiteFooter({ signup }: { signup?: ReactNode }) {
             <p className="op-footer__col-title">LEGAL</p>
             <Link to="/terms" className="op-footer__link">TERMS</Link>
             <Link to="/privacy" className="op-footer__link">PRIVACY</Link>
+          </div>
+          <div className="op-footer__col">
+            <p className="op-footer__col-title">CONTACT</p>
+            <a href={whatsappLink()} className="op-footer__link" target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${WHATSAPP_DISPLAY} (opens in new tab)`}>WHATSAPP</a>
+            <a href={whatsappLink()} className="op-footer__link" target="_blank" rel="noopener noreferrer" tabIndex={-1}>{WHATSAPP_DISPLAY}</a>
           </div>
         </div>
         <div className="op-footer__lcb">
