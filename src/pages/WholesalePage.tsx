@@ -4,6 +4,7 @@ import { ORDER_ENDPOINT } from "../config";
 import { type Product } from "../data/products";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { MAX_UNITS_PER_LINE, useOrder } from "../lib/order";
+import { rpc } from "../lib/catalogDb";
 import { useProducts } from "../lib/products";
 
 const STEP = 1;
@@ -82,34 +83,39 @@ export default function WholesalePage() {
     }
     const data = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>;
     setStatus({ kind: "sending", msg: "Sending your order…" });
+    const payload = {
+      ...data,
+      attest: data.attest === "on",
+      lines: orderLines.map(({ p, units }) => ({ slug: p.slug, name: p.name, type: p.type, units })),
+    };
+    let ref: string;
+    try {
+      // 1. Save the order in the database (it appears in /admin → Orders).
+      ref = await rpc<string>("place_order", { payload });
+    } catch (err) {
+      const m = (err as Error).message || "";
+      const msg = /missing|invalid email|attestation|no items/.test(m)
+        ? "Some details are missing. Check the form and try again."
+        : /too many/.test(m)
+          ? "We're receiving a lot of orders right now. Please try again in a minute."
+          : "We couldn't send your order. Check your connection and try again.";
+      setStatus({ kind: "error", msg });
+      return;
+    }
+    // 2. Email it too, when an inbox is configured on the server (optional).
     try {
       const resp = await fetch(ORDER_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...data,
-          attest: data.attest === "on",
-          lines: orderLines.map(({ p, units }) => ({ slug: p.slug, name: p.name, type: p.type, units })),
-        }),
+        body: JSON.stringify({ ...payload, ref }),
       });
-      const json = (await resp.json().catch(() => ({}))) as { ref?: string; error?: string };
-      if (!resp.ok || !json.ref) {
-        const msg = json.error === "invalid"
-          ? "Some details are missing. Check the form and try again."
-          : json.error === "not_configured"
-            ? "Ordering isn't set up yet. Please try again later."
-            : "We couldn't send your order. Please try again in a moment.";
-        setStatus({ kind: "error", msg });
-        return;
-      }
-      setPlaced({ ref: json.ref, units: totalUnits });
-      clear();
-      formRef.current?.reset();
-      setStatus({ kind: "idle", msg: "" });
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } catch {
-      setStatus({ kind: "error", msg: "We couldn't send your order. Check your connection and try again." });
-    }
+      if (resp.ok) rpc("mark_order_emailed", { order_ref: ref }).catch(() => {});
+    } catch { /* the order is already saved */ }
+    setPlaced({ ref, units: totalUnits });
+    clear();
+    formRef.current?.reset();
+    setStatus({ kind: "idle", msg: "" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   if (placed) {

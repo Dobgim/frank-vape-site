@@ -7,7 +7,7 @@ import { Icon, PageHeader, StatusBadge } from "../ui";
 const DAY = 24 * 60 * 60 * 1000;
 
 export default function Dashboard() {
-  const { products, orders, source, savedAt } = useAdmin();
+  const { products, orders, savedAt } = useAdmin();
 
   const stats = useMemo(() => {
     const since = Date.now() - 30 * DAY;
@@ -42,7 +42,7 @@ export default function Dashboard() {
     <>
       <PageHeader
         title="Dashboard"
-        subtitle={source === "saved" && savedAt ? `Catalog last saved ${fmtDate(savedAt)}` : "Showing the built-in catalog. Your first save makes it editable."}
+        subtitle={savedAt ? `Catalog last saved ${fmtDate(savedAt)}` : "Everything here is live on the website."}
         actions={<>
           <Link className="adm-btn" to="/admin/orders">View orders</Link>
           <Link className="adm-btn adm-btn--primary" to="/admin/products/new"><Icon name="plus" size={16} /> Add product</Link>

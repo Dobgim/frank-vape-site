@@ -10,7 +10,15 @@
 export const SIGNUP_ENDPOINT = "";
 export const STORE_REQUEST_ENDPOINT = "";
 
-/** Wholesale orders are POSTed here; api/order.ts emails them (inbox set by the ORDER_EMAIL env var on Vercel). */
+/**
+ * Supabase project that stores products, orders and uploaded media
+ * (schema in supabase/schema.sql). The publishable key is meant to be public:
+ * row-level security in the database decides what visitors and admins can do.
+ */
+export const SUPABASE_URL = "https://kchwjbqrqpzuqeedison.supabase.co";
+export const SUPABASE_KEY = "sb_publishable_ZfKxvhWFsBhGo_Kp1l5fUg_mDkCbNR3";
+
+/** After an order is saved, it is also POSTed here to be emailed (inbox set by the ORDER_EMAIL env var on Vercel; optional). */
 export const ORDER_ENDPOINT = "/api/order";
 
 /** Local snapshot of the public retailer feed (public/data/stores.json). */

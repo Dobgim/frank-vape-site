@@ -12,12 +12,11 @@
  * no account needed, but the first order triggers a one-time activation email
  * to ORDER_EMAIL that must be confirmed before orders are delivered.
  *
- * Every order is also saved for the admin dashboard (/admin → Orders) when
- * storage is available (a Vercel Blob store, or ./.data in development).
- * The order succeeds if it was saved or emailed.
+ * The order itself is already saved in Supabase by the wholesale page
+ * (place_order) and shows in /admin → Orders; this endpoint only sends the
+ * email copy, under the reference Supabase returned. Without ORDER_EMAIL it
+ * answers 503 and nothing is emailed.
  */
-import type { StoredOrder } from "./_lib/orders.js";
-import { getStore } from "./_lib/store.js";
 
 interface Req {
   method?: string;
@@ -51,6 +50,7 @@ const clean = (v: unknown, max: number) => String(v ?? "").replace(/[\u0000-\u00
 const cleanBlock = (v: unknown, max: number) => String(v ?? "").replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, " ").trim().slice(0, max);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SLUG_RE = /^[a-z0-9-]{1,48}$/;
+const REF_RE = /^WO-[A-Z0-9]{4,12}-[A-Z0-9]{2,8}$/;
 
 function escapeHtml(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -61,8 +61,7 @@ export default async function handler(req: Req, res: Res) {
   if (req.method !== "POST") return res.status(405).json({ error: "method_not_allowed" });
 
   const to = process.env.ORDER_EMAIL;
-  const store = getStore();
-  if (!to && !store) return res.status(503).json({ error: "not_configured" });
+  if (!to) return res.status(503).json({ error: "not_configured" });
 
   let body: OrderBody;
   try {
@@ -72,7 +71,8 @@ export default async function handler(req: Req, res: Res) {
   }
   if (!body || typeof body !== "object") return res.status(400).json({ error: "invalid" });
 
-  const ref = "WO-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+  const given = String((body as { ref?: unknown }).ref ?? "");
+  const ref = REF_RE.test(given) ? given : "WO-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
   if (body.hp) return res.status(200).json({ ok: true, ref }); // honeypot: drop quietly
 
   const order = {
@@ -98,19 +98,6 @@ export default async function handler(req: Req, res: Res) {
   }
 
   const totalUnits = lines.reduce((a, l) => a + l.units, 0);
-  const now = new Date().toISOString();
-  const record: StoredOrder = { ref, createdAt: now, updatedAt: now, status: "new", ...order, lines, totalUnits, emailed: false, adminNote: "" };
-  let saved = false;
-  if (store) {
-    try {
-      await store.putRecord("orders", ref, record);
-      saved = true;
-    } catch (err) {
-      console.error("[order] saving failed", err);
-    }
-  }
-  if (!to) return saved ? res.status(200).json({ ok: true, ref }) : res.status(502).json({ error: "delivery_failed" });
-
   const subject = `Wholesale order ${ref} — ${order.business} (${totalUnits} units)`;
   const text = [
     `Wholesale order ${ref}`,
@@ -189,15 +176,8 @@ export default async function handler(req: Req, res: Res) {
     }
   } catch (err) {
     console.error("[order] email delivery failed", err);
-    return saved ? res.status(200).json({ ok: true, ref }) : res.status(502).json({ error: "delivery_failed" });
+    return res.status(502).json({ error: "delivery_failed" });
   }
 
-  if (saved && store) {
-    try {
-      await store.putRecord("orders", ref, { ...record, emailed: true });
-    } catch (err) {
-      console.error("[order] marking as emailed failed", err);
-    }
-  }
   return res.status(200).json({ ok: true, ref });
 }

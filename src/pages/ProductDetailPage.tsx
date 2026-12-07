@@ -4,6 +4,7 @@ import { type Product } from "../data/products";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useOrder } from "../lib/order";
 import { useProducts } from "../lib/products";
+import { safeHtml } from "../lib/safeHtml";
 import { prefersReducedMotion } from "../lib/dom";
 import NotFoundPage from "./content/NotFoundPage";
 
@@ -195,10 +196,10 @@ function AddToCart({ slug, soldOut }: { slug: string; soldOut?: boolean }) {
 /** /products/:slug detail page. */
 export default function ProductDetailPage() {
   const { slug } = useParams();
-  const { bySlug } = useProducts();
+  const { bySlug, loaded } = useProducts();
   const p = bySlug(slug);
   usePageMeta(p?.title ?? "Not found — MWAH", p?.metaDescription ?? "");
-  if (!p) return <NotFoundPage />;
+  if (!p) return loaded ? <NotFoundPage /> : <main className="page" aria-busy="true" />;
 
   return (
     <main className="page">
@@ -234,8 +235,8 @@ export default function ProductDetailPage() {
                   {p.faq.map((f) => (
                     <div className="pd-faq__item" key={f.q}>
                       <dt>{f.q}</dt>
-                      {/* Answers are copied verbatim from the source page; links are routed by <InternalLinks>. */}
-                      <dd dangerouslySetInnerHTML={{ __html: f.a }} />
+                      {/* Answers may contain links (edited in /admin); safeHtml keeps only links and basic formatting. Links are routed by <InternalLinks>. */}
+                      <dd dangerouslySetInnerHTML={{ __html: safeHtml(f.a) }} />
                     </div>
                   ))}
                 </dl>

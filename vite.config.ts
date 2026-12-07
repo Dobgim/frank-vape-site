@@ -1,18 +1,12 @@
-import { existsSync, promises as fs } from "node:fs";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { defineConfig, loadEnv, type Plugin, type ViteDevServer } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-const MIME: Record<string, string> = {
-  jpg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif", avif: "image/avif",
-  mp4: "video/mp4", webm: "video/webm", mov: "video/quicktime",
-};
-
 /**
- * Runs the Vercel functions in ./api during `npm run dev`, so the admin
- * dashboard and ordering work locally (data is kept in ./.data), and serves
- * files uploaded there at /__media/….
+ * Runs the Vercel functions in ./api (the order email) during `npm run dev`.
+ * Products, orders and media live in Supabase in every environment.
  */
 function devApi(): Plugin {
   return {
@@ -21,15 +15,6 @@ function devApi(): Plugin {
     configureServer(server: ViteDevServer) {
       server.middlewares.use(async (req, res, next) => {
         const url = req.url || "";
-
-        const media = /^\/__media\/([A-Za-z0-9._-]+)$/.exec(url.split("?")[0]);
-        if (media) {
-          const file = path.resolve(".data/media", media[1]);
-          if (!existsSync(file)) return next();
-          res.setHeader("Content-Type", MIME[media[1].split(".").pop()!.toLowerCase()] || "application/octet-stream");
-          res.end(await fs.readFile(file));
-          return;
-        }
 
         const m = /^\/api\/([a-z0-9-]+)(?:[/?]|$)/.exec(url);
         const file = m && path.resolve("api", `${m[1]}.ts`);
@@ -67,7 +52,7 @@ function devApi(): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  // Make .env / .env.local values (ADMIN_PASSWORD, ORDER_EMAIL, …) visible to the dev API.
+  // Make .env / .env.local values (ORDER_EMAIL, …) visible to the dev API.
   const env = loadEnv(mode, process.cwd(), "");
   for (const [k, v] of Object.entries(env)) if (process.env[k] === undefined) process.env[k] = v;
 

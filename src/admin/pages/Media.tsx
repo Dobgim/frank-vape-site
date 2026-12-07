@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
-import { ACCEPT_IMAGES, ACCEPT_VIDEO, api, fmtBytes, fmtDay, prepareImage, uploadFile, type MediaItem } from "../api";
+import { ACCEPT_IMAGES, ACCEPT_VIDEO, deleteMedia, fmtBytes, listMedia, fmtDay, prepareImage, uploadFile, type MediaItem } from "../api";
 import { useAdmin } from "../state";
 import { Icon, PageHeader } from "../ui";
 
@@ -13,7 +13,7 @@ export default function Media() {
 
   const load = useCallback(async () => {
     try {
-      setItems((await api<{ media: MediaItem[] }>("media")).media);
+      setItems(await listMedia());
     } catch (e) {
       notify((e as Error).message, "error");
       setItems([]);
@@ -52,7 +52,7 @@ export default function Media() {
     const warn = users.length ? `\n\nIt's still used by: ${users.join(", ")}. Those products will show a broken image.` : "";
     if (!window.confirm(`Delete ${m.name}?${warn}`)) return;
     try {
-      await api("media-delete", { body: { url: m.url } });
+      await deleteMedia(m);
       setItems((list) => (list || []).filter((x) => x.url !== m.url));
       notify("File deleted.");
     } catch (e) {

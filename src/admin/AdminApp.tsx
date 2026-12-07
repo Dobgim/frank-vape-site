@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, NavLink, Route, Routes } from "react-router-dom";
-import { api, getToken, LOGOUT_EVENT, logout, setToken } from "./api";
+import { isAdmin, logout, signIn, supabase } from "./api";
 import { AdminProvider, useAdmin } from "./state";
 import { Icon } from "./ui";
 import Dashboard from "./pages/Dashboard";
@@ -12,6 +12,7 @@ import Settings from "./pages/Settings";
 import "./admin.css";
 
 function Login({ onDone }: { onDone: () => void }) {
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -20,8 +21,7 @@ function Login({ onDone }: { onDone: () => void }) {
     setBusy(true);
     setError("");
     try {
-      const r = await api<{ token: string; expires: number }>("login", { body: { password } });
-      setToken(r.token, r.expires);
+      await signIn(email, password);
       onDone();
     } catch (err) {
       setError((err as Error).message);
@@ -36,11 +36,15 @@ function Login({ onDone }: { onDone: () => void }) {
         <h1 className="adm-h1">Sign in</h1>
         <p className="adm-muted">Manage products, orders and media for the site.</p>
         <label className="adm-field">
+          <span>Email</span>
+          <input type="email" autoComplete="username" autoCapitalize="none" autoFocus value={email} onChange={(e) => setEmail(e.target.value)} required />
+        </label>
+        <label className="adm-field">
           <span>Password</span>
-          <input type="password" autoComplete="current-password" autoFocus value={password} onChange={(e) => setPassword(e.target.value)} required />
+          <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         </label>
         {error && <p className="adm-error" role="alert">{error}</p>}
-        <button className="adm-btn adm-btn--primary adm-btn--block" disabled={busy || !password}>{busy ? "Signing in…" : "Sign in"}</button>
+        <button className="adm-btn adm-btn--primary adm-btn--block" disabled={busy || !password || !email}>{busy ? "Signing in…" : "Sign in"}</button>
         <Link className="adm-link adm-login__back" to="/">← Back to the website</Link>
       </form>
     </div>
@@ -57,7 +61,7 @@ function Toasts() {
 }
 
 function Shell() {
-  const { ready, loadError, storage, orders } = useAdmin();
+  const { ready, loadError, orders } = useAdmin();
   const [menuOpen, setMenuOpen] = useState(false);
   const newOrders = orders.filter((o) => o.status === "new").length;
   const nav = [
@@ -99,14 +103,6 @@ function Shell() {
           <div className="adm-banner adm-banner--error">{loadError}</div>
         ) : (
           <>
-            {storage === null && (
-              <div className="adm-banner adm-banner--error">
-                <b>Storage isn't connected, so changes can't be saved yet.</b> In your Vercel project open <b>Storage → Create Database → Blob</b>, connect it to this project, then redeploy. See <Link to="/admin/settings">Settings</Link> for details.
-              </div>
-            )}
-            {storage === "local" && (
-              <div className="adm-banner">Local development mode: data is saved in the <code>.data</code> folder on this computer, not on the live site.</div>
-            )}
             <Routes>
               <Route index element={<Dashboard />} />
               <Route path="products" element={<ProductsList />} />
@@ -127,7 +123,8 @@ function Shell() {
 
 /** /admin — the store admin dashboard. */
 export default function AdminApp() {
-  const [authed, setAuthed] = useState(() => !!getToken());
+  // null = still checking the saved session
+  const [authed, setAuthed] = useState<boolean | null>(null);
 
   useEffect(() => {
     const prevTitle = document.title;
@@ -137,16 +134,19 @@ export default function AdminApp() {
     robots.content = "noindex, nofollow";
     document.head.appendChild(robots);
     document.body.classList.add("adm-body");
-    const onLogout = () => setAuthed(false);
-    window.addEventListener(LOGOUT_EVENT, onLogout);
+    supabase.auth.getSession().then(async ({ data }) => setAuthed(!!data.session && (await isAdmin())));
+    const { data: sub } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") setAuthed(false);
+    });
     return () => {
       document.title = prevTitle;
       robots.remove();
       document.body.classList.remove("adm-body");
-      window.removeEventListener(LOGOUT_EVENT, onLogout);
+      sub.subscription.unsubscribe();
     };
   }, []);
 
+  if (authed === null) return <div className="adm-login"><p className="adm-muted">Loading…</p></div>;
   if (!authed) return <Login onDone={() => setAuthed(true)} />;
   return (
     <AdminProvider>

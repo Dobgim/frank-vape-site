@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { PRODUCTS, type Product } from "../data/products";
-import { api, ApiError, type CatalogResponse, type Order, type StorageKind } from "./api";
+import type { Product } from "../data/products";
+import { fetchCatalog, listOrders, saveCatalog, type Order, type StorageKind } from "./api";
 
 type Toast = { id: number; kind: "ok" | "error"; text: string };
 
@@ -10,7 +10,7 @@ interface AdminValue {
   storage: StorageKind;
   /** Full catalog, hidden products included. */
   products: Product[];
-  /** "default": nothing saved yet, the built-in catalog is shown. */
+  /** "default": the catalog hasn't been saved from the dashboard yet. */
   source: "saved" | "default";
   savedAt: string | null;
   saveProducts: (next: Product[], message?: string) => Promise<boolean>;
@@ -30,7 +30,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [storage, setStorage] = useState<StorageKind>(null);
-  const [products, setProducts] = useState<Product[]>(PRODUCTS);
+  const [products, setProducts] = useState<Product[]>([]);
   const [source, setSource] = useState<"saved" | "default">("default");
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
@@ -44,20 +44,16 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), kind === "error" ? 7000 : 3200);
   }, []);
 
-  const applyCatalog = (r: CatalogResponse) => {
-    setProducts(r.products ?? PRODUCTS);
-    setSource(r.products ? "saved" : "default");
-    setSavedAt(r.savedAt);
-  };
-
   const reloadProducts = useCallback(async () => {
-    applyCatalog(await api<CatalogResponse>("products"));
+    const r = await fetchCatalog();
+    setProducts(r.products);
+    setSource(r.savedAt ? "saved" : "default");
+    setSavedAt(r.savedAt);
   }, []);
 
   const reloadOrders = useCallback(async () => {
     try {
-      const r = await api<{ orders: Order[] }>("orders");
-      setOrders(r.orders);
+      setOrders(await listOrders());
       setOrdersLoaded(true);
     } catch (e) {
       notify((e as Error).message, "error");
@@ -67,13 +63,10 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     (async () => {
       try {
-        const s = await api<{ storage: StorageKind }>("session");
-        setStorage(s.storage);
-        if (s.storage) {
-          await Promise.all([reloadProducts(), reloadOrders()]);
-        }
+        await Promise.all([reloadProducts(), reloadOrders()]);
+        setStorage("supabase");
       } catch (e) {
-        if (!(e instanceof ApiError && e.status === 401)) setLoadError((e as Error).message);
+        setLoadError((e as Error).message);
       } finally {
         setReady(true);
       }
@@ -82,15 +75,15 @@ export function AdminProvider({ children }: { children: ReactNode }) {
 
   const saveProducts = useCallback(async (next: Product[], message = "Saved. The site now shows your changes.") => {
     try {
-      const r = await api<CatalogResponse>("products", { method: "PUT", body: { products: next } });
-      applyCatalog(r);
+      await saveCatalog(next);
+      await reloadProducts();
       notify(message);
       return true;
     } catch (e) {
       notify((e as Error).message, "error");
       return false;
     }
-  }, [notify]);
+  }, [notify, reloadProducts]);
 
   const value = useMemo<AdminValue>(() => ({
     ready, loadError, storage, products, source, savedAt, saveProducts, reloadProducts,

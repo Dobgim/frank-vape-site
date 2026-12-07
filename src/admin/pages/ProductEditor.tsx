@@ -162,10 +162,9 @@ export default function ProductEditor() {
     const f = e.target.files?.[0];
     e.target.value = "";
     if (!f) return;
-    if (storage === "local" && f.size > 100 * 1024 * 1024) return notify("Videos up to 100 MB in local mode.", "error");
     try {
-      setUploading("Uploading video… 0%");
-      const url = await uploadFile(f, `${p.slug || "product"}-${f.name}`, f.type, storage, (pct) => setUploading(`Uploading video… ${Math.round(pct)}%`));
+      setUploading(`Uploading video (${(f.size / 1024 / 1024).toFixed(1)} MB)… keep this page open.`);
+      const url = await uploadFile(f, `${p.slug || "product"}-${f.name}`, f.type || "video/mp4", storage);
       set({ video: url });
       notify("Video uploaded. Save the product to publish.");
     } catch (err) {
@@ -307,7 +306,7 @@ export default function ProductEditor() {
             ) : (
               <div className="adm-btnrow">
                 <button type="button" className="adm-btn" disabled={!storage || !!uploading} onClick={() => vidInput.current?.click()}><Icon name="upload" size={15} /> Upload video</button>
-                <span className="adm-muted">MP4 or WebM, short loop, ideally under 10 MB. Without a video the card shows the card image.</span>
+                <span className="adm-muted">MP4, MOV or WebM, up to 50 MB (ideally a short loop under 10 MB). Without a video the card shows the card image.</span>
               </div>
             )}
             <input ref={vidInput} type="file" accept={ACCEPT_VIDEO} hidden onChange={onVideo} />

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { api, download, fmtDate, ORDER_STATUSES, type Order, type OrderStatus } from "../api";
+import { deleteOrder, download, fmtDate, ORDER_STATUSES, updateOrder, type Order, type OrderStatus } from "../api";
 import { useAdmin } from "../state";
 import { Icon, PageHeader, STATUS_LABEL, StatusBadge } from "../ui";
 
@@ -27,8 +27,7 @@ function OrderDetail({ order, onClose }: { order: Order; onClose: () => void }) 
   const update = async (body: { status?: OrderStatus; adminNote?: string }, msg: string) => {
     setBusy(true);
     try {
-      const r = await api<{ order: Order }>("order-update", { body: { ref: order.ref, ...body } });
-      replaceOrder(r.order);
+      replaceOrder(await updateOrder(order.ref, body));
       notify(msg);
     } catch (e) {
       notify((e as Error).message, "error");
@@ -41,7 +40,7 @@ function OrderDetail({ order, onClose }: { order: Order; onClose: () => void }) 
     if (!window.confirm(`Delete order ${order.ref} from ${order.business}? This can't be undone.`)) return;
     setBusy(true);
     try {
-      await api("order-delete", { body: { ref: order.ref } });
+      await deleteOrder(order.ref);
       removeOrder(order.ref);
       notify(`Order ${order.ref} deleted.`);
       onClose();
@@ -110,7 +109,7 @@ function OrderDetail({ order, onClose }: { order: Order; onClose: () => void }) 
         </label>
         <button type="button" className="adm-btn adm-btn--sm" disabled={busy || note === order.adminNote} onClick={() => update({ adminNote: note }, "Note saved.")}>Save note</button>
 
-        <p className="adm-muted adm-hint">{order.emailed ? "This order was also emailed to the orders inbox." : "This order was not emailed (no ORDER_EMAIL set, or delivery failed)."}</p>
+        <p className="adm-muted adm-hint">{order.emailed ? "This order was also emailed to the orders inbox." : "This order was not emailed (no ORDER_EMAIL inbox set on Vercel, or delivery failed). It is saved here either way."}</p>
       </div>
 
       <div className="adm-drawer__foot">
