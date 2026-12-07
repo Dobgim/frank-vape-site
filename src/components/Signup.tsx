@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { SOCIAL } from "../config";
 import { rememberNewsletterSignup, submitNewsletter } from "../lib/signup";
-import { CheckIcon, InstagramIcon, TikTokIcon, XIcon } from "./Icons";
+import { CheckIcon } from "./Icons";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -65,78 +64,8 @@ export function StatusLine({ className, state }: { className: string; state: Sig
   );
 }
 
-const FOLLOW_ACCOUNTS = [
-  { platform: "instagram", name: "Instagram", label: "INSTAGRAM", href: SOCIAL.instagram, icon: <InstagramIcon /> },
-  { platform: "tiktok", name: "TikTok", label: "TIKTOK", href: SOCIAL.tiktok, icon: <TikTokIcon /> },
-  { platform: "x", name: "X", label: "X", href: SOCIAL.x, icon: <XIcon /> },
-];
-
-/** "Follow us on our socials" row (signup-followup.js). A follow counts once the visitor returns to the tab. */
-export function FollowRow({ ariaLive, titleId, autoFocusTitle }: { ariaLive?: "off" | "polite"; titleId?: string; autoFocusTitle?: boolean }) {
-  const [opened, setOpened] = useState<string[]>([]);
-  const pending = useRef<string | null>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => {
-    const confirm = () => {
-      if (document.visibilityState !== "visible" || !pending.current) return;
-      const platform = pending.current;
-      pending.current = null;
-      setOpened((list) => (list.includes(platform) ? list : [...list, platform]));
-    };
-    document.addEventListener("visibilitychange", confirm);
-    window.addEventListener("focus", confirm);
-    return () => {
-      document.removeEventListener("visibilitychange", confirm);
-      window.removeEventListener("focus", confirm);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (autoFocusTitle) titleRef.current?.focus();
-  }, [autoFocusTitle]);
-
-  const remaining = FOLLOW_ACCOUNTS.length - opened.length;
-  const tail = remaining === 0 ? "That's all three." : remaining === 1 ? "One to go." : `${remaining} to go.`;
-
-  return (
-    <div className="op-signup__follow" data-signup-follow aria-live={ariaLive}>
-      {opened.length > 0 && (
-        <p className="op-signup__follow-note" role="status">
-          <CheckIcon size={12} strokeWidth={3} d="m5 13 4 4L19 7" />
-          {tail}
-        </p>
-      )}
-      <p className="op-signup__follow-eyebrow">FOR ALL THE BADDIES</p>
-      <h2 className="op-signup__follow-title" id={titleId} ref={titleRef} tabIndex={autoFocusTitle ? -1 : undefined}>
-        Follow us on our socials.
-      </h2>
-      <div className="op-signup__follow-list">
-        {FOLLOW_ACCOUNTS.map((a) => (
-          <a
-            key={a.platform}
-            className={"op-signup__follow-link" + (opened.includes(a.platform) ? " is-opened" : "")}
-            href={a.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-follow-platform={a.platform}
-            aria-label={`Follow Gimme-Mwah on ${a.name} (opens in new tab)`}
-            onClick={() => { pending.current = a.platform; }}
-          >
-            {a.icon}
-            <span>{a.label}</span>
-            <span className="op-signup__follow-check" aria-hidden="true">
-              <CheckIcon size={10} strokeWidth={4} d="m5 13 4 4L19 7" />
-            </span>
-          </a>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 const DISCOVERY = [
-  ["instagram", "Instagram"], ["tiktok", "TikTok"], ["x", "X"], ["search", "Google or Bing"],
+  ["social", "Social media"], ["search", "Google or Bing"],
   ["ai_assistant", "ChatGPT or another AI"], ["retailer", "A dispensary"], ["friend", "A friend"], ["other", "Somewhere else"],
 ] as const;
 
@@ -162,8 +91,8 @@ function DiscoverySurvey() {
   );
 }
 
-/** "You're on the list." card. Footer: survey only. Popup: follow row, plus survey for bucket "b". */
-export function SignupConfirmation({ follow, survey, titleId }: { follow: boolean; survey: boolean; titleId?: string }) {
+/** "You're on the list." card. Footer: survey; popup: survey for bucket "b". */
+export function SignupConfirmation({ survey, titleId }: { survey: boolean; titleId?: string }) {
   return (
     <>
       <div className="op-signup__confirm-icon" aria-hidden="true">
@@ -175,7 +104,6 @@ export function SignupConfirmation({ follow, survey, titleId }: { follow: boolea
           We’ll send Gimme-Mwah updates here. Email <a href="mailto:info@gimme-mwah.com">info@gimme-mwah.com</a> to unsubscribe.
         </p>
       </div>
-      {follow && <FollowRow ariaLive="off" />}
       {survey && <DiscoverySurvey />}
     </>
   );
@@ -190,7 +118,7 @@ export function FooterSignup() {
     return (
       <section className="op-signup op-signup--confirmed" data-footer-signup>
         <div className="op-signup__confirm" role="status" aria-live="polite">
-          <SignupConfirmation follow={false} survey />
+          <SignupConfirmation survey />
         </div>
       </section>
     );

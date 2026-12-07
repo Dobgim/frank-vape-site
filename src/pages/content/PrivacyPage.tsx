@@ -51,7 +51,7 @@ export default function PrivacyPage() {
       <h2>10. International visitors</h2>
       <p>The Site is intended for and operated from the United States. If you access the Site from outside the United States, your information will be transferred to, stored, and processed in the United States. By using the Site you consent to this transfer.</p>
       <h2>11. Third-party sites</h2>
-      <p>The Site may link to third-party websites — for example, the Find Us directory links to retailer websites, and our footer links to Instagram. We are not responsible for the privacy practices or content of third-party sites. We encourage you to review the privacy policy of any third-party site you visit.</p>
+      <p>The Site may link to third-party websites — for example, the Find Us directory links to retailer websites. We are not responsible for the privacy practices or content of third-party sites. We encourage you to review the privacy policy of any third-party site you visit.</p>
       <h2>12. Changes to this policy</h2>
       <p>We may update this Privacy Policy from time to time. When we do, we will update the "Last updated" date at the top of this page. Material changes will be communicated through the Site or via email if you have subscribed to our newsletter. Your continued use of the Site after a change becomes effective constitutes your acceptance of the updated Policy.</p>
       <h2>13. Contact us</h2>

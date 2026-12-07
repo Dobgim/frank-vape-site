@@ -1,25 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { SOCIAL } from "../config";
 import { makeSiblingsInert, trapTab } from "../lib/dom";
 import { useOrder } from "../lib/order";
-import { CloseIcon, InstagramIcon, TikTokIcon, Wordmark, XIcon } from "./Icons";
-
-function Socials() {
-  return (
-    <>
-      <a className="op-nav__ig" href={SOCIAL.instagram} aria-label="Instagram (opens in new tab)" target="_blank" rel="noopener noreferrer">
-        <InstagramIcon />
-      </a>
-      <a className="op-nav__ig" href={SOCIAL.x} aria-label="X (opens in new tab)" target="_blank" rel="noopener noreferrer">
-        <XIcon />
-      </a>
-      <a className="op-nav__ig" href={SOCIAL.tiktok} aria-label="TikTok (opens in new tab)" target="_blank" rel="noopener noreferrer">
-        <TikTokIcon />
-      </a>
-    </>
-  );
-}
+import { CloseIcon, Wordmark } from "./Icons";
 
 /** Shared navigation (nav.js): PRODUCTS / FIND US anchors keep the one-page model. */
 export default function SiteNav() {
@@ -101,7 +84,7 @@ export default function SiteNav() {
           <Wordmark className="op-nav__wordmark-svg" />
         </Link>
         <div className="op-nav__center">{links}</div>
-        <div className="op-nav__social"><Socials />{cart}</div>
+        <div className="op-nav__social">{cart}</div>
       </nav>
       <div
         id="navDrawer"
@@ -124,7 +107,6 @@ export default function SiteNav() {
           </button>
         </div>
         <div className="op-nav__drawer-links">{links}</div>
-        <div className="op-nav__drawer-social"><Socials /></div>
       </div>
     </header>
   );

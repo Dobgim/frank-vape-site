@@ -24,10 +24,4 @@ export const ORDER_ENDPOINT = "/api/order";
 /** Local snapshot of the public retailer feed (public/data/stores.json). */
 export const STORE_FEED_URL = "/data/stores.json";
 
-export const SOCIAL = {
-  instagram: "https://instagram.com/gimmemwah",
-  x: "https://x.com/gimmemwah",
-  tiktok: "https://www.tiktok.com/@gimmemwah",
-} as const;
-
 export const UNDER_21_REDIRECT = "https://www.samhsa.gov/";

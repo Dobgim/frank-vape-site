@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { SOCIAL } from "../config";
 import { Wordmark } from "./Icons";
 
 /** Required cannabis advertising warning (WAC 314-55-155): must stay verbatim. */
@@ -41,12 +40,6 @@ export default function SiteFooter({ signup }: { signup?: ReactNode }) {
             <p className="op-footer__col-title">LEGAL</p>
             <Link to="/terms" className="op-footer__link">TERMS</Link>
             <Link to="/privacy" className="op-footer__link">PRIVACY</Link>
-          </div>
-          <div className="op-footer__col">
-            <p className="op-footer__col-title">FOLLOW</p>
-            <a href={SOCIAL.instagram} className="op-footer__link" aria-label="Instagram (opens in new tab)" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
-            <a href={SOCIAL.x} className="op-footer__link" aria-label="X (opens in new tab)" target="_blank" rel="noopener noreferrer">X</a>
-            <a href={SOCIAL.tiktok} className="op-footer__link" aria-label="TikTok (opens in new tab)" target="_blank" rel="noopener noreferrer">TIKTOK</a>
           </div>
         </div>
         <div className="op-footer__lcb">

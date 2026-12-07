@@ -4,7 +4,7 @@ import { useAgeGate } from "../lib/ageGate";
 import { makeSiblingsInert, readStorage, trapTab, writeStorage } from "../lib/dom";
 import { hasNewsletterSignup, surveyBucket } from "../lib/signup";
 import { CloseIcon } from "./Icons";
-import { FollowRow, SignupConfirmation, StatusLine, useSignupSubmit } from "./Signup";
+import { SignupConfirmation, StatusLine, useSignupSubmit } from "./Signup";
 
 const DISMISSED_UNTIL_KEY = "mwah_newsletter_popup_dismissed_until";
 const SEEN_SESSION_KEY = "mwah_newsletter_popup_seen";
@@ -23,7 +23,7 @@ function hasBlockingSurface(): boolean {
   return Boolean((req && req.classList.contains("is-open")) || (drawer && !drawer.hasAttribute("hidden")));
 }
 
-type View = "ask" | "follow" | "confirmed";
+type View = "ask" | "confirmed";
 
 /** Delayed homepage newsletter popup (signup-popup.js): eligible only after the 21+ gate. */
 export default function SignupPopup() {
@@ -108,13 +108,8 @@ export default function SignupPopup() {
     writeStorage("local", DISMISSED_UNTIL_KEY, String(Date.now() + DISMISS_DAYS * 86400000));
   };
 
-  /** First dismissal swaps in the follow offer; the next one closes. Escape always closes. */
-  const close = (rememberDismissal: boolean, skipFollowOffer = false) => {
+  const close = (rememberDismissal: boolean, _skipFollowOffer = false) => {
     if (rememberDismissal) recordDismissal();
-    if (rememberDismissal && !skipFollowOffer && view === "ask" && !hasNewsletterSignup()) {
-      setView("follow");
-      return;
-    }
     setVisible(false);
   };
 
@@ -135,7 +130,7 @@ export default function SignupPopup() {
     return () => document.removeEventListener("keydown", onKey);
   }, [visible]);
 
-  const labelledBy = view === "follow" ? "signupPopupFollowTitle" : "signupPopupTitle";
+  const labelledBy = "signupPopupTitle";
 
   return (
     <div ref={rootRef} className={"signup-popup" + (isOpen ? " is-open" : "")} id="signupPopup" hidden={!visible}>
@@ -155,7 +150,7 @@ export default function SignupPopup() {
         <div className={"signup-popup__content" + (view !== "ask" ? " signup-popup__content--confirmed" : "")}>
           {view === "confirmed" ? (
             <div className="op-signup__confirm op-signup__confirm--inline" role="status" aria-live="polite">
-              <SignupConfirmation follow survey={bucket === "b"} titleId="signupPopupTitle" />
+              <SignupConfirmation survey={bucket === "b"} titleId="signupPopupTitle" />
             </div>
           ) : (
             <>
@@ -177,11 +172,6 @@ export default function SignupPopup() {
                   <StatusLine className="signup-popup__status" state={state} />
                 </form>
               </div>
-              {view === "follow" && (
-                <div className="op-signup__confirm op-signup__confirm--inline" role="status" aria-live="polite">
-                  <FollowRow titleId="signupPopupFollowTitle" autoFocusTitle />
-                </div>
-              )}
             </>
           )}
         </div>
