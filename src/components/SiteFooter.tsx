@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { SOCIAL } from "../config";
-import { TrademarkMark, Wordmark } from "./Icons";
+import { Wordmark } from "./Icons";
 
 /** Required cannabis advertising warning (WAC 314-55-155): must stay verbatim. */
 export const LCB_WARNING =
-  "This product has intoxicating effects and may be habit forming. Marijuana can impair concentration, coordination, and judgment. Do not operate a vehicle or machinery under the influence of this drug. There may be health risks associated with consumption of this product. For use only by adults 21 and older. Keep out of reach of children. Marijuana products may be purchased or possessed only by persons 21 and older. MWAH is licensed in Washington and California.";
+  "This product has intoxicating effects and may be habit forming. Marijuana can impair concentration, coordination, and judgment. Do not operate a vehicle or machinery under the influence of this drug. There may be health risks associated with consumption of this product. For use only by adults 21 and older. Keep out of reach of children. Marijuana products may be purchased or possessed only by persons 21 and older. Gimme-Mwah is licensed in Washington and California.";
 
 /**
  * Shared footer (footer.js). On the homepage the newsletter signup replaces
@@ -19,9 +19,8 @@ export default function SiteFooter({ signup }: { signup?: ReactNode }) {
           <div className="op-footer__brand">
             {signup ?? (
               <>
-                <div className="op-footer__wordmark" aria-label="MWAH">
+                <div className="op-footer__wordmark" aria-label="Gimme-Mwah">
                   <Wordmark className="op-footer__wordmark-svg" />
-                  <TrademarkMark className="op-footer__tm-svg" />
                 </div>
                 <p className="op-footer__tagline">
                   Cannabis designed for her.
@@ -54,7 +53,7 @@ export default function SiteFooter({ signup }: { signup?: ReactNode }) {
           <p>{LCB_WARNING}</p>
         </div>
         <div className="op-footer__legal">
-          <p>&copy; {new Date().getFullYear()} MWAH. All rights reserved.&nbsp;&nbsp;&middot;&nbsp;&nbsp;Patent Pending.</p>
+          <p>&copy; {new Date().getFullYear()} Gimme-Mwah. All rights reserved.&nbsp;&nbsp;&middot;&nbsp;&nbsp;Patent Pending.</p>
         </div>
       </footer>
     </footer>

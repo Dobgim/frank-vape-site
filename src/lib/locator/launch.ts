@@ -122,13 +122,13 @@ export class LaunchLayer {
 
   emptyMessage(flavor: string, status: string): string {
     const name = this.shortLabel(flavor);
-    if (!this.isReady(flavor)) return name + " updates are temporarily unavailable. Choose All MWAH to browse every store.";
+    if (!this.isReady(flavor)) return name + " updates are temporarily unavailable. Choose All Gimme-Mwah to browse every store.";
     if (status === "delivered") return "No " + name + " deliveries here yet. Try + Coming soon.";
-    return "No " + name + " stores match. Try a wider area or choose All MWAH.";
+    return "No " + name + " stores match. Try a wider area or choose All Gimme-Mwah.";
   }
 
   resultMessage(flavor: string, count: number, status: string): string {
-    if (!flavor || flavor === "all") return "Showing all MWAH stores.";
+    if (!flavor || flavor === "all") return "Showing all Gimme-Mwah stores.";
     if (!this.isReady(flavor)) return this.shortLabel(flavor) + " updates are temporarily unavailable.";
     return (
       "Showing " + count + " store" + (count === 1 ? "" : "s") + " with " + this.shortLabel(flavor) +

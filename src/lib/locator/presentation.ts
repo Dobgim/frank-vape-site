@@ -8,7 +8,7 @@ export interface BrandStatus {
   text: string;
 }
 
-/** One MWAH status per store: a recorded delivery always wins. */
+/** One Gimme-Mwah status per store: a recorded delivery always wins. */
 export function brandStatus(store: Store | null | undefined): BrandStatus | null {
   if (!store) return null;
   const restock = restockLabel(store.lastDeliveryDate);

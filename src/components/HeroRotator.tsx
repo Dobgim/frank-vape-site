@@ -127,7 +127,7 @@ export default function HeroRotator() {
               <source media="(max-width: 768px)" type="image/webp" srcSet="/assets/img/hero/latte-lover-banner-mobile.webp" />
               <source media="(max-width: 768px)" type="image/jpeg" srcSet="/assets/img/hero/latte-lover-banner-mobile.jpg" />
               <source type="image/webp" srcSet="/assets/img/hero/latte-lover-banner.webp" />
-              <img src="/assets/img/hero/latte-lover-banner.jpg" alt="Woman in sunglasses holding a Latte Lover MWAH cannabis vape pen" width={1920} height={1080} loading="eager" {...{ fetchpriority: "high" }} decoding="async" />
+              <img src="/assets/img/hero/latte-lover-banner.jpg" alt="Woman in sunglasses holding a Latte Lover Gimme-Mwah cannabis vape pen" width={1920} height={1080} loading="eager" {...{ fetchpriority: "high" }} decoding="async" />
             </picture>
           </div>
           <div className="sm-hero__copy" data-nosnippet>
@@ -145,7 +145,7 @@ export default function HeroRotator() {
             <source media="(max-width: 768px)" type="image/webp" srcSet="/assets/img/hero/hero-trio-mobile.webp" />
             <source media="(max-width: 768px)" type="image/jpeg" srcSet="/assets/img/hero/hero-trio-mobile.jpg" />
             <source type="image/webp" srcSet="/assets/img/hero/hero-trio.webp" />
-            <img src="/assets/img/hero/hero-trio.jpg" alt="Four women holding colorful MWAH cannabis vape pens" width={5760} height={3468} loading="lazy" decoding="async" />
+            <img src="/assets/img/hero/hero-trio.jpg" alt="Four women holding colorful Gimme-Mwah cannabis vape pens" width={5760} height={3468} loading="lazy" decoding="async" />
           </picture>
           <div className="sm-hero__copy">
             <h2 className="sm-hero__title">Cannabis designed for her.</h2>
@@ -159,7 +159,7 @@ export default function HeroRotator() {
       </div>
       <div className="sm-hero__toolbar">
         <div className="sm-hero__controls" role="group" aria-label="Choose a featured drop">
-          {["Show Latte Lover", "Show MWAH brand campaign"].map((label, i) => (
+          {["Show Latte Lover", "Show Gimme-Mwah brand campaign"].map((label, i) => (
             <button key={label} type="button" className={"sm-hero__dot" + (active === i ? " is-active" : "")} aria-label={label} aria-current={active === i ? "true" : "false"} onClick={() => select(i, true)} />
           ))}
         </div>

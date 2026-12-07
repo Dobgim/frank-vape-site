@@ -93,7 +93,7 @@ function pickerView(index: PickerStore[], q: string) {
 
 const EMPTY_MANUAL = { name: "", address: "", city: "", market: "", zip: "" };
 
-/** "Want MWAH at your shop?" (request-modal.js). */
+/** "Want Gimme-Mwah at your shop?" (request-modal.js). */
 export default function RequestModal() {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState<PickerStore[] | null>(null);
@@ -239,8 +239,8 @@ export default function RequestModal() {
         <div id="reqForm" className="req-form" style={{ display: success ? "none" : undefined }}>
           <div className="req-head">
             <button type="button" className="req-close" id="reqClose" aria-label="Close" onClick={close}>&times;</button>
-            <div className="req-eyebrow">REQUEST MWAH</div>
-            <h2 className="req-title" id="reqTitle">Want MWAH at your shop?</h2>
+            <div className="req-eyebrow">REQUEST GIMME-MWAH</div>
+            <h2 className="req-title" id="reqTitle">Want Gimme-Mwah at your shop?</h2>
             <p className="req-sub">Pick the dispensary you wish carried us. We&rsquo;ll let our team know there&rsquo;s demand &mdash; and reach out to the store.</p>
           </div>
           <div className="req-body">
@@ -261,7 +261,7 @@ export default function RequestModal() {
                       <span className="req-opt__text">
                         <span className="req-opt__name">{s.name}</span>
                         <span className="req-opt__meta">{metaLine(s)}</span>
-                        {s.stocked && <span className="req-opt__badge">&#10003; ALREADY STOCKS MWAH</span>}
+                        {s.stocked && <span className="req-opt__badge">&#10003; ALREADY STOCKS GIMME-MWAH</span>}
                       </span>
                     </button>
                   ))}
@@ -274,7 +274,7 @@ export default function RequestModal() {
             <button type="button" className="req-manual-open" id="reqManualOpen" hidden={!showSearch} onClick={openManual}>Don&rsquo;t see your shop? Add it</button>
             <div className="req-manual" id="reqManualFields" hidden={!manualOpen}>
               <button type="button" className="req-manual__back" id="reqManualBack" onClick={closeManual}>&larr; Back to search</button>
-              <p className="req-manual__intro">Tell us which shop you want MWAH at.</p>
+              <p className="req-manual__intro">Tell us which shop you want Gimme-Mwah at.</p>
               <label className="req-field" htmlFor="reqManualName">
                 <span className="req-field__label">Store name</span>
                 <input ref={nameRef} id="reqManualName" type="text" autoComplete="organization" maxLength={200} required {...field("name")} />
@@ -306,14 +306,14 @@ export default function RequestModal() {
               <div className="req-picked__text">
                 <div className="req-picked__namerow">
                   <span className="req-picked__name" id="reqPickedName">{picked?.name}</span>
-                  <span className="req-picked__badge" id="reqPickedBadge" hidden={!picked?.stocked}>&#10003; STOCKS MWAH</span>
+                  <span className="req-picked__badge" id="reqPickedBadge" hidden={!picked?.stocked}>&#10003; STOCKS GIMME-MWAH</span>
                 </div>
                 <div className="req-picked__meta" id="reqPickedMeta">{picked ? metaLine(picked) : ""}</div>
               </div>
               <button type="button" className="req-picked__change" id="reqChange" onClick={resetPick}>Change</button>
             </div>
             <p className="req-affirm" id="reqAffirm" hidden={!picked?.stocked}>
-              Good news — <b>{picked?.name}</b> already stocks MWAH. She&apos;s on the shelf there now.
+              Good news — <b>{picked?.name}</b> already stocks Gimme-Mwah. She&apos;s on the shelf there now.
             </p>
             <div className="req-contact" id="reqContact" hidden={!showContact}>
               <label className="req-field" htmlFor="reqEmail">
@@ -339,7 +339,7 @@ export default function RequestModal() {
               <p className="req-contact__error" id="reqEmailError" role="alert">{emailError}</p>
               <label className="req-newsletter" htmlFor="reqNewsletter">
                 <input id="reqNewsletter" type="checkbox" aria-describedby="reqNewsletterDisclosure" checked={newsletter} disabled={submitting} onChange={(e) => setNewsletter(e.target.checked)} />
-                <span>Send me MWAH drops and news. <span className="req-field__optional">Optional</span></span>
+                <span>Send me Gimme-Mwah drops and news. <span className="req-field__optional">Optional</span></span>
               </label>
               <p className="req-contact__disclosure" id="reqNewsletterDisclosure">By subscribing you agree to our <Link to="/terms" onClick={close}>Terms</Link> and <Link to="/privacy" onClick={close}>Privacy Policy</Link>.</p>
             </div>
@@ -354,7 +354,7 @@ export default function RequestModal() {
               disabled={submitting || !current}
               onClick={picked?.stocked ? findOnMap : submit}
             >
-              {picked?.stocked ? "Find it on the map →" : "Request MWAH"}
+              {picked?.stocked ? "Find it on the map →" : "Request Gimme-Mwah"}
             </button>
             <p className="req-micro" id="reqMicro" hidden={!!picked?.stocked}>{micro}</p>
           </div>
@@ -366,8 +366,8 @@ export default function RequestModal() {
           <h2 className="req-success__title">Got it.</h2>
           <p className="req-success__sub" id="reqSuccessSub">
             {success && (success.homeMarket === false
-              ? <>We&apos;ve recorded your interest in MWAH at <b>{success.name}</b>.</>
-              : <>We&apos;ll let our team know shoppers want MWAH at <b>{success.name}</b>.</>)}
+              ? <>We&apos;ve recorded your interest in Gimme-Mwah at <b>{success.name}</b>.</>
+              : <>We&apos;ll let our team know shoppers want Gimme-Mwah at <b>{success.name}</b>.</>)}
           </p>
           <button type="button" className="req-done" id="reqDone" onClick={close}>Done</button>
         </div>

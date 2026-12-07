@@ -32,7 +32,7 @@ function Login({ onDone }: { onDone: () => void }) {
   return (
     <div className="adm-login">
       <form className="adm-card adm-login__card" onSubmit={submit}>
-        <p className="adm-brand">MWAH<span>admin</span></p>
+        <p className="adm-brand">gimme-mwah<span>admin</span></p>
         <h1 className="adm-h1">Sign in</h1>
         <p className="adm-muted">Manage products, orders and media for the site.</p>
         <label className="adm-field">
@@ -76,7 +76,7 @@ function Shell() {
     <div className="adm">
       <aside className={"adm-side" + (menuOpen ? " is-open" : "")}>
         <div className="adm-side__top">
-          <Link to="/admin" className="adm-brand" onClick={() => setMenuOpen(false)}>MWAH<span>admin</span></Link>
+          <Link to="/admin" className="adm-brand" onClick={() => setMenuOpen(false)}>gimme-mwah<span>admin</span></Link>
           <button type="button" className="adm-side__toggle" aria-expanded={menuOpen} aria-label="Menu" onClick={() => setMenuOpen((v) => !v)}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d={menuOpen ? "M6 6l12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16"} /></svg>
           </button>
@@ -128,7 +128,7 @@ export default function AdminApp() {
 
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = "Admin | MWAH";
+    document.title = "Admin | Gimme-Mwah";
     const robots = document.createElement("meta");
     robots.name = "robots";
     robots.content = "noindex, nofollow";

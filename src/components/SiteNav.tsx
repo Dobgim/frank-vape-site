@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { SOCIAL } from "../config";
 import { makeSiblingsInert, trapTab } from "../lib/dom";
 import { useOrder } from "../lib/order";
-import { CloseIcon, InstagramIcon, TikTokIcon, TrademarkMark, Wordmark, XIcon } from "./Icons";
+import { CloseIcon, InstagramIcon, TikTokIcon, Wordmark, XIcon } from "./Icons";
 
 function Socials() {
   return (
@@ -97,9 +97,8 @@ export default function SiteNav() {
             <line x1="4" y1="17" x2="20" y2="17" />
           </svg>
         </button>
-        <Link to="/" className="op-nav__logo" aria-label="MWAH home">
+        <Link to="/" className="op-nav__logo" aria-label="Gimme-Mwah home">
           <Wordmark className="op-nav__wordmark-svg" />
-          <TrademarkMark className="op-nav__tm-svg" />
         </Link>
         <div className="op-nav__center">{links}</div>
         <div className="op-nav__social"><Socials />{cart}</div>
@@ -119,7 +118,7 @@ export default function SiteNav() {
         onClick={(e) => { if ((e.target as Element).closest("a")) close(false); }}
       >
         <div className="op-nav__drawer-head">
-          <span className="op-nav__drawer-brand" aria-hidden="true">MWAH</span>
+          <span className="op-nav__drawer-brand" aria-hidden="true">GIMME-MWAH</span>
           <button type="button" className="op-nav__drawer-close" aria-label="Close menu" onClick={() => close(true)}>
             <CloseIcon />
           </button>

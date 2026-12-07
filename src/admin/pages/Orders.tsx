@@ -50,7 +50,7 @@ function OrderDetail({ order, onClose }: { order: Order; onClose: () => void }) 
     }
   };
 
-  const mail = `mailto:${order.email}?subject=${encodeURIComponent(`Your MWAH wholesale order ${order.ref}`)}&body=${encodeURIComponent(`Hi ${order.contact},\n\nThanks for your order ${order.ref}.\n\n`)}`;
+  const mail = `mailto:${order.email}?subject=${encodeURIComponent(`Your Gimme-Mwah wholesale order ${order.ref}`)}&body=${encodeURIComponent(`Hi ${order.contact},\n\nThanks for your order ${order.ref}.\n\n`)}`;
 
   return (
     <div className="adm-drawer" role="dialog" aria-label={`Order ${order.ref}`}>

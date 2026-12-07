@@ -62,7 +62,7 @@ const LABEL = "flex flex-col gap-1.5 text-[11px] font-bold tracking-[0.16em] tex
 
 /** /wholesale — order sheet for licensed cannabis retailers; orders are emailed via /api/order. */
 export default function WholesalePage() {
-  usePageMeta("Wholesale Orders | MWAH", "Licensed cannabis retailers can order MWAH 1g all-in-one vape pens for their store.");
+  usePageMeta("Wholesale Orders | Gimme-Mwah", "Licensed cannabis retailers can order Gimme-Mwah 1g all-in-one vape pens for their store.");
   const { lines, setUnits, clear } = useOrder();
   const { products } = useProducts();
   const [status, setStatus] = useState<Status>({ kind: "idle", msg: "" });
@@ -143,7 +143,7 @@ export default function WholesalePage() {
     <main className="page" id="main-content">
       <section className="mx-auto max-w-[1200px] px-[var(--content-pad)] pt-16 pb-8 max-md:px-4 max-md:pt-10">
         <p className="caption">WHOLESALE · LICENSED RETAILERS ONLY</p>
-        <h1 className="m-0! mt-3! text-[56px]! font-extrabold! leading-[1.02]! tracking-[-0.03em]! max-md:text-[38px]!">Stock MWAH in your store.</h1>
+        <h1 className="m-0! mt-3! text-[56px]! font-extrabold! leading-[1.02]! tracking-[-0.03em]! max-md:text-[38px]!">Stock Gimme-Mwah in your store.</h1>
         <p className="m-0 mt-4 max-w-[680px] text-[17px] leading-relaxed text-text-mid">
           Build your order below and send it to our wholesale team. Orders are accepted only from businesses holding an active state cannabis retail license; we verify every license before confirming pricing and delivery. We do not sell to consumers.
         </p>

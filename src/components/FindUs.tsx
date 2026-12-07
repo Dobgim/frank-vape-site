@@ -120,13 +120,13 @@ export default function FindUs() {
   }, [filtered, activeId]);
 
   // ----- Pills -----
-  /** A flavor view shows that flavor's pill; All MWAH shows the MWAH pill, then one per launch. */
+  /** A flavor view shows that flavor's pill; All Gimme-Mwah shows the Gimme-Mwah pill, then one per launch. */
   const chips = useCallback((s: Store): { className: string; text: string }[] => {
     const launchPills = (f: string) => launch.chips(s, f).map((c) => ({ className: "loc-pill " + c.cls, text: c.text }));
     if (flavor !== "all") return launchPills(flavor);
     const status = brandStatus(s);
     const brand = status
-      ? [{ className: "loc-pill" + (status.kind === "delivered" ? " loc-pill--restocked" : status.kind === "upcoming" ? " loc-pill--upcoming" : ""), text: "MWAH · " + status.text }]
+      ? [{ className: "loc-pill" + (status.kind === "delivered" ? " loc-pill--restocked" : status.kind === "upcoming" ? " loc-pill--upcoming" : ""), text: "GIMME-MWAH · " + status.text }]
       : [];
     return brand.concat(launchPills("all"));
   }, [flavor, launch]);
@@ -134,7 +134,7 @@ export default function FindUs() {
   const pinTitle = useCallback((s: Store) => {
     if (flavor !== "all") return launch.pinLabel(s, flavor);
     const status = brandStatus(s);
-    return [status ? "MWAH · " + status.text : "", launch.pinLabel(s, "all")].filter(Boolean).join(", ");
+    return [status ? "GIMME-MWAH · " + status.text : "", launch.pinLabel(s, "all")].filter(Boolean).join(", ");
   }, [flavor, launch]);
 
   // ----- Lazy activation (locator-loader.js triggers) -----
@@ -412,7 +412,7 @@ export default function FindUs() {
     pendingLink.current = null;
     if (link) {
       if (launch.isKnown(link.flavor)) applyFlavor(link.flavor, link.status || "link");
-      else setStatus("That flavor filter isn't available right now. Showing all MWAH stores.");
+      else setStatus("That flavor filter isn't available right now. Showing all Gimme-Mwah stores.");
     }
     if (p.q) {
       setQuery(p.q);
@@ -482,8 +482,8 @@ export default function FindUs() {
   const subText = feedState === "ready" && stores.length
     ? mobile
       ? `${stores.length} dispensaries. Search your city or explore the map.`
-      : `The nearest store is almost always closer than you think. Find MWAH at ${stores.length} dispensaries near you — restocked weekly.`
-    : "Find licensed retailers carrying MWAH. Search by ZIP, city, or store name, or use your current location.";
+      : `The nearest store is almost always closer than you think. Find Gimme-Mwah at ${stores.length} dispensaries near you — restocked weekly.`
+    : "Find licensed retailers carrying Gimme-Mwah. Search by ZIP, city, or store name, or use your current location.";
 
   const flavorFieldShown = feedState === "ready" && flavors.length > 0;
 
@@ -555,7 +555,7 @@ export default function FindUs() {
                 <label className="loc-filter-field__label" htmlFor="locFlavorFilter">FLAVOR</label>
                 <div className="loc-filter-select-wrap">
                   <select className="loc-filter-select" id="locFlavorFilter" value={flavor} onChange={(e) => applyFlavor(e.target.value, false)}>
-                    <option value="all">ALL MWAH</option>
+                    <option value="all">ALL GIMME-MWAH</option>
                     {flavors.map((slug) => <option key={slug} value={slug}>{launch.shortLabel(slug).toUpperCase()}</option>)}
                   </select>
                   <Chevron />
@@ -654,25 +654,25 @@ export default function FindUs() {
           </div>
         </div>
         <section className="op-find-faq" aria-labelledby="findFaqTitle">
-          <h3 id="findFaqTitle">Finding MWAH near you</h3>
+          <h3 id="findFaqTitle">Finding Gimme-Mwah near you</h3>
           <div className="op-find-faq__list">
             <details className="op-find-faq__item" open>
-              <summary className="op-find-faq__q">Where can I buy MWAH?</summary>
+              <summary className="op-find-faq__q">Where can I buy Gimme-Mwah?</summary>
               <div className="op-find-faq__a">
-                MWAH is sold through licensed cannabis retailers. Search above by ZIP, city, store name, or current location.{" "}
+                Gimme-Mwah is sold through licensed cannabis retailers. Search above by ZIP, city, store name, or current location.{" "}
                 <span className="op-find-faq__request">
                   Don&rsquo;t see your shop?{" "}
-                  <button type="button" id="reqCtaBtn" className="op-find-faq__request-link" aria-haspopup="dialog" onClick={() => emit("request:open", undefined)}>Request MWAH</button>
+                  <button type="button" id="reqCtaBtn" className="op-find-faq__request-link" aria-haspopup="dialog" onClick={() => emit("request:open", undefined)}>Request Gimme-Mwah</button>
                 </span>
               </div>
             </details>
             <details className="op-find-faq__item">
-              <summary className="op-find-faq__q">Can I buy MWAH online?</summary>
-              <div className="op-find-faq__a">No. MWAH does not sell or ship cannabis products online. The locator directs adults 21 and older to licensed retailers.</div>
+              <summary className="op-find-faq__q">Can I buy Gimme-Mwah online?</summary>
+              <div className="op-find-faq__a">No. Gimme-Mwah does not sell or ship cannabis products online. The locator directs adults 21 and older to licensed retailers.</div>
             </details>
             <details className="op-find-faq__item">
               <summary className="op-find-faq__q">How current is store availability?</summary>
-              <div className="op-find-faq__a">Availability can change. Use the latest published status in the locator and call the retailer before visiting to confirm that MWAH is in stock.</div>
+              <div className="op-find-faq__a">Availability can change. Use the latest published status in the locator and call the retailer before visiting to confirm that Gimme-Mwah is in stock.</div>
             </details>
           </div>
         </section>

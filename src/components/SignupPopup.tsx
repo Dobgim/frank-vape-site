@@ -161,7 +161,7 @@ export default function SignupPopup() {
             <>
               <div className="signup-popup__ask" hidden={view !== "ask"}>
                 <p className="signup-popup__eyebrow">DON&rsquo;T MISS A DROP</p>
-                <h2 className="signup-popup__title" id="signupPopupTitle">Know where MWAH lands next.</h2>
+                <h2 className="signup-popup__title" id="signupPopupTitle">Know where Gimme-Mwah lands next.</h2>
                 <p className="signup-popup__description" id="signupPopupDescription">
                   Launch updates, store news, and what drops next &mdash; straight to your inbox.
                 </p>

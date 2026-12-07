@@ -108,7 +108,7 @@ export default function ProductEditor() {
         setUploading(`Uploading image ${i + 1} of ${list.length}…`);
         const img = await prepareImage(f);
         const url = await uploadFile(img.blob, `${p.slug || slugify(p.name) || "product"}-${f.name}`, img.type, storage);
-        added.push({ src: url, width: img.width, height: img.height, className: "pd-hero__image--paper-blend", alt: p.name ? `${p.name} MWAH cannabis vape pen` : "" });
+        added.push({ src: url, width: img.width, height: img.height, className: "pd-hero__image--paper-blend", alt: p.name ? `${p.name} Gimme-Mwah cannabis vape pen` : "" });
       }
       setP((cur) => {
         const images = [...cur.images, ...added];
@@ -340,7 +340,7 @@ export default function ProductEditor() {
 
           <Section title="Search engines" hint="Leave empty for sensible defaults.">
             <Field label="Page title" count={[p.title.length, 160]}>
-              <input className="adm-input" value={p.title} maxLength={160} placeholder={`${p.name || "Name"} | MWAH Cannabis Vape Pen`} onChange={(e) => set({ title: e.target.value })} />
+              <input className="adm-input" value={p.title} maxLength={160} placeholder={`${p.name || "Name"} | Gimme-Mwah Cannabis Vape Pen`} onChange={(e) => set({ title: e.target.value })} />
             </Field>
             <Field label="Meta description" count={[p.metaDescription.length, 160]} hint="About 150 characters show in Google results.">
               <textarea className="adm-input adm-textarea" rows={2} maxLength={320} value={p.metaDescription} placeholder={p.vibe} onChange={(e) => set({ metaDescription: e.target.value })} />

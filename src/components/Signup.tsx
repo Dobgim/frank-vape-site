@@ -120,7 +120,7 @@ export function FollowRow({ ariaLive, titleId, autoFocusTitle }: { ariaLive?: "o
             target="_blank"
             rel="noopener noreferrer"
             data-follow-platform={a.platform}
-            aria-label={`Follow MWAH on ${a.name} (opens in new tab)`}
+            aria-label={`Follow Gimme-Mwah on ${a.name} (opens in new tab)`}
             onClick={() => { pending.current = a.platform; }}
           >
             {a.icon}
@@ -148,7 +148,7 @@ function DiscoverySurvey() {
         <p className="op-signup__discovery-thanks" role="status" aria-live="polite">Thanks.</p>
       ) : (
         <>
-          <legend className="op-signup__discovery-question">How did you hear about MWAH? <span>Optional.</span></legend>
+          <legend className="op-signup__discovery-question">How did you hear about Gimme-Mwah? <span>Optional.</span></legend>
           <div className="op-signup__discovery-options">
             {DISCOVERY.map(([value, label]) => (
               <button key={value} type="button" className="op-signup__discovery-option" data-discovery-source={value} onClick={() => setAnswered(true)}>
@@ -172,7 +172,7 @@ export function SignupConfirmation({ follow, survey, titleId }: { follow: boolea
       <div className="op-signup__confirm-body">
         <h3 className="op-signup__confirm-title" id={titleId}>You’re on the list.</h3>
         <p className="op-signup__confirm-msg">
-          We’ll send MWAH updates here. Email <a href="mailto:info@gimmemwah.com">info@gimmemwah.com</a> to unsubscribe.
+          We’ll send Gimme-Mwah updates here. Email <a href="mailto:info@gimme-mwah.com">info@gimme-mwah.com</a> to unsubscribe.
         </p>
       </div>
       {follow && <FollowRow ariaLive="off" />}

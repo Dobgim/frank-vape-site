@@ -198,7 +198,7 @@ export default function ProductDetailPage() {
   const { slug } = useParams();
   const { bySlug, loaded } = useProducts();
   const p = bySlug(slug);
-  usePageMeta(p?.title ?? "Not found — MWAH", p?.metaDescription ?? "");
+  usePageMeta(p?.title ?? "Not found — Gimme-Mwah", p?.metaDescription ?? "");
   if (!p) return loaded ? <NotFoundPage /> : <main className="page" aria-busy="true" />;
 
   return (

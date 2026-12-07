@@ -12,8 +12,8 @@ const pad2 = (n: number) => (n < 10 ? "0" : "") + n;
 export default function HomePage() {
   const { products } = useProducts();
   usePageMeta(
-    "MWAH | Cannabis Vape Pens Designed for Her",
-    `Meet MWAH's ${countWord(products.length).toLowerCase()} lip-gloss-shaped 1g all-in-one cannabis vape pens, available at licensed retailers.`,
+    "Gimme-Mwah | Cannabis Vape Pens Designed for Her",
+    `Meet Gimme-Mwah's ${countWord(products.length).toLowerCase()} lip-gloss-shaped 1g all-in-one cannabis vape pens, available at licensed retailers.`,
     { bodyClass: "onepage-body" },
   );
   const fillRef = useRef<HTMLDivElement>(null);
@@ -22,7 +22,7 @@ export default function HomePage() {
 
   return (
     <main className="onepage" id="main-content">
-      <h1 className="visually-hidden">MWAH cannabis vape pens</h1>
+      <h1 className="visually-hidden">Gimme-Mwah cannabis vape pens</h1>
       <HeroRotator />
 
       <section className="op-products-header" id="products">
