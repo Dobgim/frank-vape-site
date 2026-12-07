@@ -1,9 +1,10 @@
 import { useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { ORDER_ENDPOINT } from "../config";
-import { PRODUCTS, type Product } from "../data/products";
+import { type Product } from "../data/products";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { MAX_UNITS_PER_LINE, useOrder } from "../lib/order";
+import { useProducts } from "../lib/products";
 
 const STEP = 1;
 
@@ -41,9 +42,10 @@ function ProductRow({ p }: { p: Product }) {
         <h3 className="m-0! mt-1! text-[18px]! leading-tight! font-bold! tracking-normal! text-ink">{p.name}</h3>
         <p className="m-0 mt-1 text-[13px] text-text-mid">{p.vibe} · 1g all-in-one</p>
         {inOrder > 0 && <p className="m-0 mt-1 text-[12px] font-semibold text-ink">{inOrder} in order</p>}
+        {p.soldOut && <p className="m-0 mt-1 text-[12px] font-bold tracking-[0.16em] text-ink">SOLD OUT</p>}
         <div className="mt-3 flex flex-wrap items-center gap-3">
         <QtyStepper value={qty} onChange={(n) => setQty(Math.max(0, Math.min(MAX_UNITS_PER_LINE, Math.floor(n) || 0)))} label={p.name} />
-        <button type="button" className="op-btn op-btn--primary whitespace-nowrap" disabled={qty <= 0} onClick={() => add(p.slug, qty)}>
+        <button type="button" className="op-btn op-btn--primary whitespace-nowrap" disabled={qty <= 0 || p.soldOut} onClick={() => add(p.slug, qty)}>
           ADD TO CART
         </button>
         </div>
@@ -60,15 +62,17 @@ const LABEL = "flex flex-col gap-1.5 text-[11px] font-bold tracking-[0.16em] tex
 /** /wholesale — order sheet for licensed cannabis retailers; orders are emailed via /api/order. */
 export default function WholesalePage() {
   usePageMeta("Wholesale Orders | MWAH", "Licensed cannabis retailers can order MWAH 1g all-in-one vape pens for their store.");
-  const { lines, totalUnits, setUnits, clear } = useOrder();
+  const { lines, setUnits, clear } = useOrder();
+  const { products } = useProducts();
   const [status, setStatus] = useState<Status>({ kind: "idle", msg: "" });
   const [placed, setPlaced] = useState<{ ref: string; units: number } | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
   const orderLines = useMemo(
-    () => PRODUCTS.filter((p) => lines[p.slug]).map((p) => ({ p, units: lines[p.slug] })),
-    [lines],
+    () => products.filter((p) => lines[p.slug] && !p.soldOut).map((p) => ({ p, units: lines[p.slug] })),
+    [lines, products],
   );
+  const totalUnits = orderLines.reduce((a, l) => a + l.units, 0);
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -143,7 +147,7 @@ export default function WholesalePage() {
         <section aria-labelledby="wsFlavors">
           <h2 id="wsFlavors" className="m-0! text-[22px]! leading-tight! font-bold! tracking-normal!">Flavors</h2>
           <ul className="m-0 mt-2 list-none p-0">
-            {PRODUCTS.map((p) => <ProductRow key={p.slug} p={p} />)}
+            {products.map((p) => <ProductRow key={p.slug} p={p} />)}
           </ul>
         </section>
 

@@ -3,21 +3,22 @@ import { Link } from "react-router-dom";
 import FindUs from "../components/FindUs";
 import HeroRotator from "../components/HeroRotator";
 import ProductCoverflow from "../components/ProductCoverflow";
-import { PRODUCTS } from "../data/products";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { countWord, useProducts } from "../lib/products";
 
 const pad2 = (n: number) => (n < 10 ? "0" : "") + n;
 
 /** One-page homepage (Figma 251:7): hero, product coverflow, Find Us locator. */
 export default function HomePage() {
+  const { products } = useProducts();
   usePageMeta(
     "MWAH | Cannabis Vape Pens Designed for Her",
-    "Meet MWAH's nine lip-gloss-shaped 1g all-in-one cannabis vape pens, available at licensed retailers.",
+    `Meet MWAH's ${countWord(products.length).toLowerCase()} lip-gloss-shaped 1g all-in-one cannabis vape pens, available at licensed retailers.`,
     { bodyClass: "onepage-body" },
   );
   const fillRef = useRef<HTMLDivElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
-  const total = pad2(PRODUCTS.length);
+  const total = pad2(products.length);
 
   return (
     <main className="onepage" id="main-content">
@@ -32,7 +33,7 @@ export default function HomePage() {
               <span className="op-eyebrow__text">PRODUCTS&nbsp;&nbsp;&middot;&nbsp;&nbsp;{total}</span>
             </div>
             <h2 className="op-products-header__title">Meet the collection.</h2>
-            <p className="op-products-header__sub">Nine flavors. 1g all-in-one cannabis vape pens.</p>
+            <p className="op-products-header__sub">{countWord(products.length)} flavors. 1g all-in-one cannabis vape pens.</p>
             <Link className="op-products-header__catalog-link" to="/products/">VIEW ALL PRODUCTS</Link>
           </div>
         </div>
@@ -51,7 +52,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ProductCoverflow progressFillRef={fillRef} progressCountRef={countRef} />
+      {products.length > 0 && <ProductCoverflow key={products.map((p) => p.slug).join(",")} progressFillRef={fillRef} progressCountRef={countRef} />}
       <FindUs />
     </main>
   );

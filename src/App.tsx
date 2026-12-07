@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Outlet, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import AgeGate from "./components/AgeGate";
 import RequestModal from "./components/RequestModal";
@@ -8,6 +8,7 @@ import SiteFooter from "./components/SiteFooter";
 import SiteNav from "./components/SiteNav";
 import { AgeGateProvider } from "./lib/ageGate";
 import { OrderProvider } from "./lib/order";
+import { ProductsProvider } from "./lib/products";
 import HomePage from "./pages/HomePage";
 import ProductDetailPage from "./pages/ProductDetailPage";
 import ProductsPage from "./pages/ProductsPage";
@@ -19,6 +20,8 @@ import PenniferPage from "./pages/content/PenniferPage";
 import PrivacyPage from "./pages/content/PrivacyPage";
 import TermsPage from "./pages/content/TermsPage";
 import WashingtonPage from "./pages/content/WashingtonPage";
+
+const AdminApp = lazy(() => import("./admin/AdminApp"));
 
 /**
  * Hash targets (#products, #find-us) land after the page renders, and again
@@ -97,9 +100,11 @@ function Layout() {
 export default function App() {
   return (
     <AgeGateProvider>
+      <ProductsProvider>
       <OrderProvider>
       <BrowserRouter>
         <Routes>
+          <Route path="admin/*" element={<Suspense fallback={null}><AdminApp /></Suspense>} />
           <Route element={<Layout />}>
             <Route index element={<HomePage />} />
             <Route path="index.html" element={<HomePage />} />
@@ -117,6 +122,7 @@ export default function App() {
         </Routes>
       </BrowserRouter>
       </OrderProvider>
+      </ProductsProvider>
     </AgeGateProvider>
   );
 }

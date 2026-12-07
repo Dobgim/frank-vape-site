@@ -24,6 +24,10 @@ export interface Product {
   faq: { q: string; a: string }[];
   title: string;
   metaDescription: string;
+  /** Set from the admin dashboard: kept in the catalog but not shown on the site. */
+  hidden?: boolean;
+  /** Set from the admin dashboard: shown, but cannot be added to the cart. */
+  soldOut?: boolean;
 }
 
 export const PRODUCTS: Product[] = [

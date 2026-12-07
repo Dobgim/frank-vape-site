@@ -1,9 +1,9 @@
 import { Fragment, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { PRODUCTS, type Product } from "../data/products";
+import { type Product } from "../data/products";
 import { useAgeGate } from "../lib/ageGate";
+import { useProducts } from "../lib/products";
 
-const TOTAL = PRODUCTS.length;
 const pad2 = (n: number) => (n < 10 ? "0" : "") + n;
 
 function Card({ p, copy }: { p: Product; copy: boolean }) {
@@ -38,6 +38,8 @@ export default function ProductCoverflow({ progressFillRef, progressCountRef }: 
   progressFillRef: React.RefObject<HTMLDivElement>;
   progressCountRef: React.RefObject<HTMLSpanElement>;
 }) {
+  const { products } = useProducts();
+  const TOTAL = products.length;
   const rowRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const { accepted } = useAgeGate();
@@ -279,9 +281,9 @@ export default function ProductCoverflow({ progressFillRef, progressCountRef }: 
     <section className="op-cards" ref={sectionRef}>
       <div className="op-cards__row" ref={rowRef}>
         <div className="op-cards__spacer" aria-hidden="true"></div>
-        {PRODUCTS.map((p) => <Card key={"pre-" + p.slug} p={p} copy />)}
-        {PRODUCTS.map((p) => <Card key={p.slug} p={p} copy={false} />)}
-        {PRODUCTS.map((p) => <Card key={"post-" + p.slug} p={p} copy />)}
+        {products.map((p) => <Card key={"pre-" + p.slug} p={p} copy />)}
+        {products.map((p) => <Card key={p.slug} p={p} copy={false} />)}
+        {products.map((p) => <Card key={"post-" + p.slug} p={p} copy />)}
         <div className="op-cards__spacer" aria-hidden="true"></div>
       </div>
     </section>

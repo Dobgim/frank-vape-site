@@ -1,8 +1,20 @@
 import { Link } from "react-router-dom";
-import { PRODUCTS } from "../data/products";
+import type { Product, ProductType } from "../data/products";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { countWord, useProducts } from "../lib/products";
 
-const FAQ: { q: string; a: React.ReactNode; open?: boolean }[] = [
+const listJoin = (xs: string[]) => (xs.length < 3 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")}, and ${xs[xs.length - 1]}`);
+
+/** "Latte Lover and Berry Baddie in sativa; … in hybrid" built from the live catalog. */
+function flavorSummary(products: Product[]) {
+  const groups = (["SATIVA", "HYBRID", "INDICA"] as ProductType[])
+    .map((t) => ({ t, names: products.filter((p) => p.type === t).map((p) => p.name) }))
+    .filter((g) => g.names.length)
+    .map((g) => `${listJoin(g.names)} in ${g.t.toLowerCase()}`);
+  return `The ${countWord(products.length).toLowerCase()} current flavors are ${groups.join("; ")}.`;
+}
+
+const faqFor = (products: Product[]): { q: string; a: React.ReactNode; open?: boolean }[] => [
   {
     q: "Where can I buy MWAH vape pens?",
     open: true,
@@ -14,7 +26,7 @@ const FAQ: { q: string; a: React.ReactNode; open?: boolean }[] = [
   { q: "Is a MWAH pen an all-in-one or a cartridge?", a: "The current MWAH lineup is all-in-one. The battery, heating element, and oil reservoir are in one device, so it does not require a separate cartridge battery." },
   {
     q: "What MWAH flavors are available?",
-    a: <>The nine current flavors are Latte Lover, It&rsquo;s Giving Guava, and Berry Baddie in sativa; Mango Mamacita, Peach Perfection, and Strawberry Matcha in hybrid; and She Ate Strawberry, Glow Up Grape, and Watermelon Wifey in indica.</>,
+    a: flavorSummary(products),
   },
   {
     q: "What is a pennifer?",
@@ -24,9 +36,11 @@ const FAQ: { q: string; a: React.ReactNode; open?: boolean }[] = [
 
 /** /products/ catalog. */
 export default function ProductsPage() {
+  const { products } = useProducts();
+  const n = countWord(products.length).toLowerCase();
   usePageMeta(
     "MWAH Cannabis Vape Pens | All Flavors",
-    "Explore all nine MWAH 1g all-in-one cannabis vape pen flavors, then find licensed retailers carrying MWAH.",
+    `Explore all ${n} MWAH 1g all-in-one cannabis vape pen flavors, then find licensed retailers carrying MWAH.`,
   );
   return (
     <main className="page" id="main-content">
@@ -34,7 +48,7 @@ export default function ProductsPage() {
         <p className="caption">THE COLLECTION</p>
         <h1>MWAH cannabis vape pens</h1>
         <p className="products-hero__intro">
-          Explore all nine MWAH 1g all-in-one cannabis vape pen flavors. Each lip-gloss-shaped device uses ceramic heating, auto-draw activation, and USB-C charging. MWAH is sold only through licensed cannabis retailers.
+          Explore all {n} MWAH 1g all-in-one cannabis vape pen flavors. Each lip-gloss-shaped device uses ceramic heating, auto-draw activation, and USB-C charging. MWAH is sold only through licensed cannabis retailers.
         </p>
         <div className="products-hero__actions">
           <Link className="op-btn op-btn--primary" to="/wholesale">ADD TO CART</Link>
@@ -42,8 +56,8 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      <section className="products-grid" aria-label="Nine MWAH products with detail pages">
-        {PRODUCTS.map((p) => {
+      <section className="products-grid" aria-label={`${countWord(products.length)} MWAH products with detail pages`}>
+        {products.map((p) => {
           const img = <img className={p.catalogPaper ? "product-card__image--paper-blend" : undefined} src={p.thumb} width={800} height={1000} alt={p.catalogAlt} loading="lazy" />;
           return (
             <article className="product-card" key={p.slug}>
@@ -77,7 +91,7 @@ export default function ProductsPage() {
       <section className="products-faq" aria-labelledby="productsFaqTitle">
         <h2 id="productsFaqTitle">MWAH product FAQ</h2>
         <div className="products-faq__list">
-          {FAQ.map((item) => (
+          {faqFor(products).map((item) => (
             <details className="products-faq__item" key={item.q} open={item.open}>
               <summary className="products-faq__q">{item.q}</summary>
               <div className="products-faq__a">{item.a}</div>

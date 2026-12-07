@@ -11,7 +11,13 @@
  * Without RESEND_API_KEY the order goes through FormSubmit (formsubmit.co):
  * no account needed, but the first order triggers a one-time activation email
  * to ORDER_EMAIL that must be confirmed before orders are delivered.
+ *
+ * Every order is also saved for the admin dashboard (/admin → Orders) when
+ * storage is available (a Vercel Blob store, or ./.data in development).
+ * The order succeeds if it was saved or emailed.
  */
+import type { StoredOrder } from "./_lib/orders.js";
+import { getStore } from "./_lib/store.js";
 
 interface Req {
   method?: string;
@@ -55,7 +61,8 @@ export default async function handler(req: Req, res: Res) {
   if (req.method !== "POST") return res.status(405).json({ error: "method_not_allowed" });
 
   const to = process.env.ORDER_EMAIL;
-  if (!to) return res.status(503).json({ error: "not_configured" });
+  const store = getStore();
+  if (!to && !store) return res.status(503).json({ error: "not_configured" });
 
   let body: OrderBody;
   try {
@@ -91,6 +98,19 @@ export default async function handler(req: Req, res: Res) {
   }
 
   const totalUnits = lines.reduce((a, l) => a + l.units, 0);
+  const now = new Date().toISOString();
+  const record: StoredOrder = { ref, createdAt: now, updatedAt: now, status: "new", ...order, lines, totalUnits, emailed: false, adminNote: "" };
+  let saved = false;
+  if (store) {
+    try {
+      await store.putRecord("orders", ref, record);
+      saved = true;
+    } catch (err) {
+      console.error("[order] saving failed", err);
+    }
+  }
+  if (!to) return saved ? res.status(200).json({ ok: true, ref }) : res.status(502).json({ error: "delivery_failed" });
+
   const subject = `Wholesale order ${ref} — ${order.business} (${totalUnits} units)`;
   const text = [
     `Wholesale order ${ref}`,
@@ -169,8 +189,15 @@ export default async function handler(req: Req, res: Res) {
     }
   } catch (err) {
     console.error("[order] email delivery failed", err);
-    return res.status(502).json({ error: "delivery_failed" });
+    return saved ? res.status(200).json({ ok: true, ref }) : res.status(502).json({ error: "delivery_failed" });
   }
 
+  if (saved && store) {
+    try {
+      await store.putRecord("orders", ref, { ...record, emailed: true });
+    } catch (err) {
+      console.error("[order] marking as emailed failed", err);
+    }
+  }
   return res.status(200).json({ ok: true, ref });
 }

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { PRODUCTS, productBySlug, type Product } from "../data/products";
+import { type Product } from "../data/products";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useOrder } from "../lib/order";
+import { useProducts } from "../lib/products";
 import { prefersReducedMotion } from "../lib/dom";
 import NotFoundPage from "./content/NotFoundPage";
 
@@ -66,7 +67,8 @@ const counterLabel = (index: number, perView: number, total: number) => {
 
 /** "Meet the rest of the line" row (product-flavor-carousel.js): pages by what fits, wraps at the ends. */
 function RelatedFlavors({ current }: { current: Product }) {
-  const others = PRODUCTS.filter((p) => p.slug !== current.slug);
+  const { products } = useProducts();
+  const others = products.filter((p) => p.slug !== current.slug);
   const trackRef = useRef<HTMLUListElement>(null);
   const [label, setLabel] = useState(`1–4 / ${others.length}`);
   const state = useRef({ index: 0, perView: 1, pendingLeft: null as number | null, settle: 0 as number | ReturnType<typeof setTimeout> });
@@ -167,7 +169,7 @@ function RelatedFlavors({ current }: { current: Product }) {
 }
 
 /** Replaces FIND A STORE: adds one unit to the cart (the licensed-retailer order sheet at /wholesale). */
-function AddToCart({ slug }: { slug: string }) {
+function AddToCart({ slug, soldOut }: { slug: string; soldOut?: boolean }) {
   const { lines, add } = useOrder();
   const [justAdded, setJustAdded] = useState(false);
   const inCart = lines[slug] || 0;
@@ -178,8 +180,8 @@ function AddToCart({ slug }: { slug: string }) {
   }, [justAdded]);
   return (
     <>
-      <button type="button" className="op-btn op-btn--primary pd-hero__cta" onClick={() => { add(slug, 1); setJustAdded(true); }}>
-        {justAdded ? "ADDED TO CART ✓" : "ADD TO CART"}
+      <button type="button" className="op-btn op-btn--primary pd-hero__cta" disabled={soldOut} onClick={() => { add(slug, 1); setJustAdded(true); }}>
+        {soldOut ? "SOLD OUT" : justAdded ? "ADDED TO CART ✓" : "ADD TO CART"}
       </button>
       <p className="pd-hero__fine" role="status" aria-live="polite">
         {inCart > 0
@@ -193,7 +195,8 @@ function AddToCart({ slug }: { slug: string }) {
 /** /products/:slug detail page. */
 export default function ProductDetailPage() {
   const { slug } = useParams();
-  const p = productBySlug(slug);
+  const { bySlug } = useProducts();
+  const p = bySlug(slug);
   usePageMeta(p?.title ?? "Not found — MWAH", p?.metaDescription ?? "");
   if (!p) return <NotFoundPage />;
 
@@ -208,7 +211,7 @@ export default function ProductDetailPage() {
           <ul className="pd-moods" aria-label="Moods">
             {p.moods.map((m) => <li className="pd-moods__pill" key={m}>{m}</li>)}
           </ul>
-          <AddToCart slug={p.slug} />
+          <AddToCart slug={p.slug} soldOut={p.soldOut} />
           <div className="pd-acc" key={p.slug}>
             <details className="pd-acc__item" open>
               <summary className="pd-acc__summary">Description</summary>
